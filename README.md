@@ -1,52 +1,54 @@
-# Creating with Generative AI
+# Creating with Generative AI: instructor master copy
 
-Course pages for a seven-week course on generative AI: how GenAI is built, how to prompt it well, where it fails, and how it can be misused. Students build a capstone project across the term in one of four tracks: Marketing Campaign, Public Awareness Campaign, Training Module, or Creative Work.
+This repository is the instructor's master copy of the course. It is not where students read the course.
+
+- **Course pages** (`introduction.html`, `guide.html`, and the other plain pages) are copied and pasted into each unit in the LMS. They use inline styles only and no JavaScript, so they survive the LMS editor.
+- **Interactive pages** (simulations, interactive AI Lab Sprints, the AI mind map) need JavaScript. They are hosted here on GitHub Pages, and the LMS links to them. Students open them through those links.
+- **Word files** (Unit Journals, the Syllabus Scavenger Hunt) are kept here as master copies and uploaded to the LMS.
+
+See `COURSE-NOTES.md` for every course decision and the rules for building new units.
 
 ## Structure
 
 ```
-index.html                      Course home page
-course/                         Course-wide pages
-  graded-assignments.html       Grading categories, due dates, late policies
+COURSE-NOTES.md                 Course decisions and build rules (read first)
+index.html                      Instructor index of every file
+course/
+  graded-assignments.html       Copy into LMS: grading, due dates, late policies
 capstone/
-  capstone-project-outline.html Tracks, artifacts, weekly steps, rubric
+  capstone-project-outline.html Copy into LMS: tracks, artifacts, steps, rubric
 unit-0/                         Start Here (before the first class)
-  introduction.html             Unit introduction and How This Course Works
-  guide.html                    AI Foundations Review, with clickable diagram
-  introduction-discussion.html  Introduction discussion prompt
-  ai-mind-map.html              Interactive mind map of AI (JavaScript)
-  unit-0-journal.docx           Unit 0 Journal (students download, complete, submit as PDF)
-  syllabus-scavenger-hunt.docx  Syllabus Scavenger Hunt (Word)
-unit-1/ ... unit-7/             One folder per unit
+  introduction.html             Copy into LMS
+  guide.html                    Copy into LMS
+  introduction-discussion.html  Copy into LMS
+  unit-0-journal.docx           Upload to LMS
+  syllabus-scavenger-hunt.docx  Upload to LMS
+  ai-mind-map.html              Interactive: link from LMS
+unit-1/ ... unit-7/             One folder per unit, same pattern
 ```
 
-## Each unit folder
+## Two kinds of HTML
 
-Every unit uses the same file names:
+| Kind | How it reaches students | Rules |
+|---|---|---|
+| Course page | Copy and paste into the LMS page editor | Inline styles only. No `<style>`, no `<script>`. Clickable content uses `<details>` and `<summary>`. |
+| Interactive page | Link from the LMS to its GitHub Pages address | JavaScript allowed. Must work on its own, with no other files. |
 
-| File | What it is |
+Interactive pages are named for what they are, such as `ai-mind-map.html` or `sprint-1-interactive.html`.
+
+## GitHub Pages addresses for interactive pages
+
+Turn on Pages once: Settings > Pages > Deploy from a branch > `main` / root.
+
+| Page | Link to put in the LMS |
 |---|---|
-| `introduction.html` | Unit landing page: hook, skill, order of work, deadlines |
-| `guide.html` | The unit's readings, consolidated into one plain-language page |
-| `sprint.html` | In-class AI Lab Sprint |
-| `weekly-project.html` or `capstone-milestone.html` | That week's project step |
-| `unit-N-journal.docx` | The Unit Journal students download, complete, and submit as a PDF |
+| AI mind map (Unit 0) | https://cynthialmcginnis.github.io/creating-with-genai/unit-0/ai-mind-map.html |
 
-Each unit folder also holds its Unit Journal (`unit-N-journal.docx`) and any other Word files students download.
+Add a row here each time a unit adds an interactive page.
 
-## Using the pages in an LMS
+## Note on visibility
 
-Pages other than the mind map use inline styles only and no JavaScript, so they survive LMS editors that strip `<style>` and `<script>` tags. Paste or upload them as they are.
-
-The mind map needs JavaScript. Link to its GitHub Pages address or upload the file; do not paste it into a page editor.
-
-## Viewing online
-
-With GitHub Pages turned on (Settings > Pages > Deploy from branch > `main` / root), the course home page is at:
-
-https://cynthialmcginnis.github.io/creating-with-genai/
-
-The AI mind map is at https://cynthialmcginnis.github.io/creating-with-genai/unit-0/ai-mind-map.html
+This repository is public, so anyone with the address can see every file here, including the course pages. GitHub Pages on a private repository requires a paid GitHub plan.
 
 ## Author
 

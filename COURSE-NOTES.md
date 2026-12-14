@@ -67,11 +67,18 @@ The instructor counts each category up to its cap. LEO shows the full points ava
 - Students may change track or topic once, up to Milestone 1.
 - Capstone Final is presented live in class on Feb 24, 5 minutes plus 2 minutes of questions.
 
+## How the repository is used
+
+- This repository is the instructor's master copy, not a student site.
+- Course pages are copied and pasted into the LMS. They follow the page build rules below.
+- Interactive pages (simulations, interactive AI Lab Sprints, the mind map) use JavaScript, are hosted on GitHub Pages, and are linked from the LMS. Add each one to the GitHub Pages table in `README.md`.
+- Word files are master copies uploaded to the LMS.
+
 ## Page build rules
 
 - **Inline styles only. No `<style>` blocks and no `<script>` in pages meant for LEO.** LEO strips them.
 - Clickable content uses `<details>` and `<summary>` with inline styles.
-- Interactive tools that need JavaScript (like the mind map) live as standalone pages and are linked, not pasted.
+- Interactive pages that need JavaScript (like the mind map) are standalone files hosted on GitHub Pages and linked from the LMS, never pasted.
 - Colors: red `#a30606` for headings and accents, gold `#fdbd38` for table headers, pale gold `#fff8e6` callouts, pale blue `#f1f5fb` callouts, borders `#d3d9e3`, gray text `#6e7376`.
 - Font: Lato, Segoe UI, Arial. Body 16px. Max width 860px.
 
