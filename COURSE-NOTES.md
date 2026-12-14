@@ -67,6 +67,29 @@ The instructor counts each category up to its cap. LEO shows the full points ava
 - Students may change track or topic once, up to Milestone 1.
 - Capstone Final is presented live in class on Feb 24, 5 minutes plus 2 minutes of questions.
 
+## Two versions of every page
+
+Each page exists in two versions. Build both whenever a page states outcomes or objectives.
+
+| | LMS version (LEO) | GitHub version (this repository) |
+|---|---|---|
+| Course name | The university course number and title | Creating with Generative AI |
+| Course outcomes and unit learning objectives | The university's exact wording, numbered as the university numbers them | The instructor's own words and framing |
+| Where it lives | The instructor's LMS copies only. Never committed here. | This repository |
+
+Everything else on the page (hook, Guide content, steps, deadlines, design) is the same in both versions.
+
+The GitHub framing of the course outcomes:
+
+1. Explain how GenAI works well enough to predict where it will go wrong.
+2. Direct GenAI to make what you need: detailed prompts for text, images, and audio, revised until the result fits the audience.
+3. Check everything GenAI gives you before you use it: facts, sources, images, bias, and risk.
+4. Decide when GenAI helps and when it hurts, at work, in your community, and at home.
+
+Unit objectives in GitHub versions follow the same style: plain language, a verb the student can do, and why it matters in their life.
+
+Quizzes, exams, and quiz banks are never committed to this repository.
+
 ## How the repository is used
 
 - This repository is the instructor's master copy, not a student site.

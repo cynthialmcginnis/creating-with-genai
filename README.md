@@ -6,6 +6,8 @@ This repository is the instructor's master copy of the course. It is not where s
 - **Interactive pages** (simulations, interactive AI Lab Sprints, the AI mind map) need JavaScript. They are hosted here on GitHub Pages, and the LMS links to them. Students open them through those links.
 - **Word files** (Unit Journals, the Syllabus Scavenger Hunt) are kept here as master copies and uploaded to the LMS.
 
+The LMS versions of pages, which use the university's exact course outcomes and unit objectives, are kept in the instructor's LMS and are not stored here. Quizzes and exams are never stored here.
+
 See `COURSE-NOTES.md` for every course decision and the rules for building new units.
 
 ## Structure
