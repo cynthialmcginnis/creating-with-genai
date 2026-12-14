@@ -55,7 +55,7 @@ The instructor counts each category up to its cap. LEO shows the full points ava
 1. **Introduction page** (landing page): week and dates line, title, a concrete hook, "The skill you'll build" box, "Carry this question through the week" box, numbered "Work through the unit in this order" steps, "This week's deadlines (all times JST)" table.
 2. **Video**: the instructor makes it (NotebookLM, from the Guide).
 3. **Guide**: the unit's readings consolidated into one plain-language page. Target under 1 hour including videos. Watch boxes for videos, numbered sections, key terms, APA references.
-4. **Unit Journal** (Word, submitted as PDF): Key Insight Extraction from the Guide, Prompt Practice (detailed prompt, student checks output without the tool, then revises), Reflection.
+4. **Unit Journal** (Word, submitted as PDF): read-then-answer questions that follow the Guide section by section, plus a short Reflection. **No more than 1 hour.** Questions cover only what the Guide teaches. Nothing new: hands-on tool activities belong in class (the AI Lab Sprint).
 5. **Quiz** on the Guide.
 6. **In-Class AI Lab Sprint**: group task during the Wednesday class.
 7. **Weekly Project** or **Capstone Milestone** that builds the student's capstone.
@@ -77,7 +77,9 @@ Each page exists in two versions. Build both whenever a page states outcomes or 
 | Course outcomes and unit learning objectives | The university's exact wording, numbered as the university numbers them | The instructor's own words and framing |
 | Where it lives | The instructor's LMS copies only. Never committed here. | This repository |
 
-Everything else on the page (hook, Guide content, steps, deadlines, design) is the same in both versions.
+GitHub versions carry **no points and no due dates**. Remove grading tables, point values, deadline tables, late rules, and dated week lines. The LMS version keeps them.
+
+Everything else on the page (hook, Guide content, steps, design) is the same in both versions.
 
 The GitHub framing of the course outcomes:
 
