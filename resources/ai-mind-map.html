@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI mind map</title>
+<meta name="claude:search" content="An interactive mind map of artificial intelligence for students. Click a node to expand its branches to the right and to read a plain-language definition in a side panel. Covers types of AI, rule-based AI, machine learning, deep learning, predictive and generative AI, history, and risks. Similar to a NotebookLM mind map or a collapsible concept tree.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#14161c);--ink:light-dark(#1d2129,#e8eaf0);--mute:light-dark(#5b6272,#a3a9b8);--line:light-dark(#b9c0d0,#4b5263);--panel:light-dark(#ffffff,#1e2129);--edge:light-dark(#dde1ea,#333845);--accent:#a30606}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:18px 20px 10px;max-width:1400px;margin:0 auto}
+h1{font-size:34px;line-height:1.05;margin:0 0 6px;font-weight:700}
+.sub{color:var(--mute);margin:0 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.bar button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge);background:var(--panel);color:var(--ink);cursor:pointer}
+.bar button:hover{border-color:var(--accent)}
+.bar button:focus-visible,.node:focus-visible,.tog:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+<header>
+<h1>AI mind map</h1>
+<p class="sub">Click the arrow on a node to open its branches. Click a node's name to read what it means.</p>
+<div class="bar">
+<button id="expandAll" type="button">Expand all</button>
+<button id="collapseAll" type="button">Collapse all</button>
+<button id="reset" type="button">Start over</button>
+</div>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;max-width:1400px;margin:0 auto;padding:8px 20px 28px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;overflow:auto;background:var(--panel);border:1px solid var(--edge);border-radius:16px;height:min(76vh,760px)}
+.canvas{position:relative}
+svg.wires{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+svg.wires path{fill:none;stroke:var(--line);stroke-width:2}
+.node{position:absolute;display:flex;align-items:center;gap:8px;height:40px;padding:0 6px 0 14px;border-radius:12px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--panel));color:var(--ink);font:600 14.5px Inter,sans-serif;white-space:nowrap;cursor:pointer;transition:left .35s ease,top .35s ease,opacity .25s ease}
+.node.leaf{padding-right:14px}
+.node.sel{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 45%,transparent)}
+.node.root{height:48px;font-size:17px;background:var(--c);color:#fff}
+.tog{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:none;background:color-mix(in srgb,var(--c) 30%,var(--panel));color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer;flex:none}
+.root .tog{background:rgba(255,255,255,.25);color:#fff}
+aside{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:18px 18px 20px;align-self:start;position:sticky;top:12px}
+aside .path{font-size:13px;color:var(--mute);margin:0 0 6px}
+aside h2{font-size:22px;line-height:1.15;margin:0 0 10px}
+aside p{margin:0 0 12px}
+aside .ex{border-left:4px solid var(--accent);padding:6px 0 6px 12px;color:var(--ink);background:color-mix(in srgb,var(--accent) 6%,transparent);border-radius:0 8px 8px 0}
+aside .kids{font-size:14px;color:var(--mute)}
+</style>
+<main>
+<div class="stage" id="stage"><div class="canvas" id="canvas"><svg class="wires" id="wires"></svg></div></div>
+<aside id="panel" aria-live="polite">
+<p class="path" id="pPath"></p>
+<h2 id="pTitle"></h2>
+<p id="pDef"></p>
+<p class="ex" id="pEx"></p>
+<p class="kids" id="pKids"></p>
+</aside>
+</main>
+
+<script>
+{
+const COL={root:'#a30606',types:'#5b6b8c',build:'#c0392b',ml:'#2f6fd1',dl:'#2e8b57',out:'#c77700',gen:'#7d3fd6',hist:'#6b7280',risk:'#b4235b'};
+// [label, definition, example, color, children]
+const n=(l,d,e,c,k=[])=>({l,d,e,c,k});
+const DATA=n('Artificial Intelligence','The whole field: computer systems that do things we would call intelligent if a person did them.','A spam filter, a chess program, and ChatGPT are all AI.','root',[
+ n('Types of AI','AI can be sorted two ways: by how much it can do (capability) and by how it works (functionality). Together they make seven types. Only three exist.','','types',[
+  n('By capability','How much can it do?','','types',[
+   n('Narrow AI','AI that does one job well and cannot step outside it. Every AI system that exists today is narrow.','ChatGPT, face unlock, and a chess program are all narrow AI.','types'),
+   n('General AI','AI that could learn and reason across any task the way a person can. It does not exist yet.','A single system that could pass a law exam, fix a car, and comfort a grieving friend.','types'),
+   n('Super AI','AI that would exceed humans at nearly everything, including reasoning, creativity, and emotional understanding. It is theoretical.','Science fiction for now.','types')]),
+  n('By functionality','How does it work?','','types',[
+   n('Reactive machines','AI that responds only to what is in front of it and keeps no memory. It exists today.','IBM Deep Blue evaluated each chess board fresh when it beat Garry Kasparov in 1997.','types'),
+   n('Limited memory','AI that uses recent data and past training to decide. Most AI you use is this type.','A self-driving car tracking nearby cars; a chatbot remembering earlier parts of your chat.','types'),
+   n('Theory of mind','AI that would understand that people have beliefs, intentions, and emotions. It does not exist.','A system that truly knows you are frustrated, rather than guessing from your words.','types'),
+   n('Self-aware','AI with a sense of its own existence. It does not exist.','Science fiction for now.','types')])]),
+ n('Ways to build AI','There are two broad ways: write the rules yourself, or let the system learn them from data.','','build',[
+  n('Rule-based AI','AI that follows rules people wrote by hand. It is predictable and easy to explain, but it breaks on any case the rules did not cover.','Approve the loan if income is above a set amount and there are no missed payments.','build',[
+   n('Expert systems','Rule-based programs built from interviews with human experts. They spread through business in the 1970s and 1980s.','An early medical system that suggested diagnoses from symptom rules.','build'),
+   n('Search','AI that finds an answer by exploring many possible moves or paths.','A chess program looking ahead several moves; a map app finding the fastest route.','build')]),
+  n('Machine learning','AI that learns patterns from data instead of following rules people wrote.','A spam filter trained on millions of emails people marked as spam.','ml',[
+   n('Supervised learning','Learning from labeled data, where the right answer is attached to each example.','Show it 10,000 photos labeled dog or cat, and it learns to label new photos.','ml',[
+    n('Classification','Predicting a category.','Spam or not spam. Fraud or not fraud.','ml'),
+    n('Regression','Predicting a number.','What will this house sell for? How many units will we sell next month?','ml')]),
+   n('Unsupervised learning','Learning from unlabeled data. The model finds structure on its own.','A store feeds in purchase histories and discovers three kinds of shoppers nobody had named.','ml',[
+    n('Clustering','Finding groups of similar items in unlabeled data.','Grouping customers, songs, or news stories by similarity.','ml')]),
+   n('Semi-supervised learning','A small amount of labeled data plus a large amount of unlabeled data.','A bank labels 1,000 transactions as fraud or not, then learns from millions of unlabeled ones.','ml'),
+   n('Building a model','The same steps every time, linked together into a pipeline.','','ml',[
+    n('Collect and clean data','Gather examples and fix errors. Bad data makes a bad model. This step usually takes the most time.','Removing duplicate records and fixing mislabeled photos.','ml'),
+    n('Train and test','Train on most of the data, then test on held-back data the model has never seen. A model that aces training but fails the test has memorized instead of learned.','Train on 80% of the photos, test on the other 20%.','ml'),
+    n('Pipeline','The linked steps that move data from collection to a working, monitored model.','New sales data flows in each night, the model retrains, and the forecast updates.','ml')]),
+   n('Deep learning','Machine learning that uses neural networks with many layers. It handles messy data like images, sound, and language.','Face unlock, speech recognition, and every modern chatbot.','dl',[
+    n('Neural networks','Layers of simple units that pass weighted signals to each other. The engine of deep learning.','','dl',[
+     n('Perceptron','The simplest neural network unit: weigh the inputs, add them up, decide yes or no. Built by Frank Rosenblatt in 1958.','Should I bring an umbrella? Weigh the forecast, the clouds, and the distance, then decide.','dl'),
+     n('Backpropagation','How a neural network learns: make a guess, measure how wrong it was, nudge every weight to be a little less wrong, and repeat millions of times.','Like adjusting your aim after each missed basketball shot.','dl')]),
+    n('CNNs','Convolutional neural networks. Deep learning built for images.','Face unlock, medical image screening, and photo tagging.','dl'),
+    n('Transformers','The neural network design behind nearly every large language model. Introduced by Google researchers in 2017.','The "T" in ChatGPT stands for transformer.','dl')])])]),
+ n('What AI produces','A useful way to sort AI is by its output: a prediction, or something new.','','out',[
+  n('Predictive AI','AI that outputs a label, a number, or a decision. Most AI in the world still does this.','Fraud alerts, weather forecasts, and "you might also like" recommendations.','out'),
+  n('Generative AI (GenAI)','AI that creates new content: text, images, audio, video, and code. It is a capability machine learning gained, not a replacement for it.','Asking a chatbot for a cover letter, or an image tool for a poster.','gen',[
+   n('Foundation models','Very large deep learning models trained on huge amounts of general data, then adapted to many tasks.','The model behind ChatGPT, Claude, or Gemini.','gen'),
+   n('LLMs','Large language models. Generative models that write by predicting the next word.','ChatGPT, Claude, and Gemini run on LLMs.','gen',[
+    n('Pre-training','Broad training: the model reads an enormous amount of text and learns to predict the next word.','Like a dog learning general commands: sit, stay, come.','gen'),
+    n('Fine-tuning','Focused training on a smaller set of data so the model does a specific job well.','Like that same dog getting extra training to become a guide dog.','gen')]),
+   n('Image generators','Generative models that create pictures from text prompts.','Midjourney, Adobe Firefly, and DALL-E.','gen',[
+    n('Diffusion models','Image generators that start from random noise and remove it step by step until a picture appears.','Most of today\'s image generators work this way.','gen'),
+    n('GANs','Generative adversarial networks. Two networks compete: one makes fakes, the other tries to catch them. Both improve until the fakes look real.','Early realistic face generators used GANs.','gen')]),
+   n('Classical generative models','Older statistical models that generated data long before deep learning. They show that generative AI is not only deep learning.','Gaussian mixture models.','gen')])]),
+ n('History of AI','GenAI is the latest step in a seventy-year climb, with two long stalls along the way.','','hist',[
+  n('1950: Turing test','Alan Turing asks whether machines can think and proposes a test: can a machine hold a conversation you cannot tell apart from a person\'s?','','hist'),
+  n('1956: AI is named','A summer workshop at Dartmouth College coins the term "artificial intelligence."','','hist'),
+  n('1970s to 1980s: AI winters','Expert systems spread, then disappoint. Funding collapses twice in periods called AI winters.','','hist'),
+  n('2012: Deep learning takes off','A deep CNN wins a major image recognition contest by a wide margin.','','hist'),
+  n('2022: ChatGPT','OpenAI releases ChatGPT. GenAI goes mainstream.','','hist')]),
+ n('Risks of GenAI','The same power that makes GenAI useful makes it risky. Every output needs a human check.','','risk',[
+  n('Confident errors','GenAI predicts likely words, not true ones. It can state false facts, fake quotes, and made-up sources with complete confidence. These are often called hallucinations.','A chatbot citing a court case that never existed.','risk'),
+  n('Bias','Models learn patterns from human data, including unfair ones, and can repeat or amplify them.','An image tool that draws every "CEO" as a white man.','risk'),
+  n('Deepfakes','Fake images, audio, or video of real people made with GenAI.','A fake voice message from a "commander" ordering a money transfer.','risk')])
+]);
+
+// give every node an id, parent, depth
+let ID=0;const ALL=[];
+(function walk(x,p,d){x.id=ID++;x.p=p;x.depth=d;x.open=false;ALL.push(x);x.k.forEach(c=>walk(c,x,d+1));})(DATA,null,0);
+const canvas=document.getElementById('canvas'),wires=document.getElementById('wires'),stage=document.getElementById('stage');
+const GAPX=56,GAPY=14,PAD=24;
+let sel=DATA;
+
+// build node elements once
+ALL.forEach(x=>{
+  const el=document.createElement('div');
+  el.className='node'+(x.depth===0?' root':'')+(x.k.length?'':' leaf');
+  el.style.setProperty('--c',COL[x.c]);
+  el.tabIndex=0;el.setAttribute('role','button');el.addEventListener('mousedown',ev=>ev.preventDefault());
+  const s=document.createElement('span');s.textContent=x.l;el.appendChild(s);
+  if(x.k.length){const b=document.createElement('button');b.type='button';b.className='tog';b.setAttribute('aria-label','Show or hide branches of '+x.l);x.btn=b;el.appendChild(b);
+    b.addEventListener('click',ev=>{ev.stopPropagation();x.open=!x.open;if(!x.open)closeDown(x);layout();if(x.open)follow(x);});}
+  el.addEventListener('click',()=>{select(x);if(x.k.length&&!x.open){x.open=true;layout();follow(x);}});
+  el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();el.click();}});
+  x.el=el;canvas.appendChild(el);
+});
+function follow(x){const left=Math.max(0,x.x-stage.clientWidth*0.25),top=Math.max(0,x.y+x.h/2-stage.clientHeight/2);stage.scrollTo({left,top,behavior:'smooth'});}
+function closeDown(x){x.k.forEach(c=>{c.open=false;closeDown(c);});}
+function visible(x){let p=x.p;while(p){if(!p.open)return false;p=p.p;}return true;}
+
+function layout(){
+  // widths
+  ALL.forEach(x=>{x.w=x.el.offsetWidth;x.h=x.el.offsetHeight;});
+  // column x per depth: each depth starts after the widest visible node of previous depth
+  const colW=[];ALL.forEach(x=>{if(visible(x))colW[x.depth]=Math.max(colW[x.depth]||0,x.w);});
+  const colX=[PAD];for(let d=1;d<colW.length;d++)colX[d]=colX[d-1]+colW[d-1]+GAPX;
+  // y: leaves of the visible tree stacked, parents centered on children
+  let y=PAD;
+  (function place(x){
+    const kids=x.open?x.k:[];
+    if(!kids.length){x.y=y;y+=x.h+GAPY;return;}
+    kids.forEach(place);
+    const a=kids[0],b=kids[kids.length-1];
+    x.y=(a.y+a.h/2+b.y+b.h/2)/2-x.h/2;
+  })(DATA);
+  // shift so nothing is above PAD
+  ALL.forEach(x=>{x.x=colX[x.depth]||PAD;});
+  ALL.forEach(x=>{if(!visible(x)){let a=x.p;while(a&&!visible(a))a=a.p;x.x=a?a.x:PAD;x.y=a?a.y:PAD;}});
+  let maxX=0,maxY=0;
+  ALL.forEach(x=>{
+    const v=visible(x),el=x.el;
+    el.style.left=x.x+'px';el.style.top=x.y+'px';
+    el.style.opacity=v?1:0;el.style.pointerEvents=v?'auto':'none';el.tabIndex=v?0:-1;
+    el.style.visibility=v?'visible':'hidden';
+    if(x.btn){x.btn.textContent=x.open?'‹':'›';x.btn.tabIndex=v?0:-1;x.btn.setAttribute('aria-expanded',x.open);}
+    el.classList.toggle('sel',x===sel);
+    if(v){maxX=Math.max(maxX,x.x+x.w);maxY=Math.max(maxY,x.y+x.h);}
+  });
+  canvas.style.width=(maxX+PAD)+'px';canvas.style.height=(maxY+PAD)+'px';
+  wires.setAttribute('width',maxX+PAD);wires.setAttribute('height',maxY+PAD);
+  // curves
+  let d='';
+  ALL.forEach(x=>{if(!x.open||!visible(x))return;
+    const sx=x.x+x.w,sy=x.y+x.h/2;
+    x.k.forEach(c=>{const ex=c.x,ey=c.y+c.h/2,mx=(sx+ex)/2;d+=`M${sx},${sy} C${mx},${sy} ${mx},${ey} ${ex},${ey} `;});
+  });
+  wires.innerHTML='<path d="'+d+'"/>';
+}
+
+function select(x){
+  sel=x;
+  const path=[];let p=x.p;while(p){path.unshift(p.l);p=p.p;}
+  document.getElementById('pPath').textContent=path.length?path.join('  ›  '):'Start here';
+  document.getElementById('pTitle').textContent=x.l;
+  document.getElementById('pDef').textContent=x.d;
+  const ex=document.getElementById('pEx');ex.textContent=x.e?'Example: '+x.e:'';ex.style.display=x.e?'block':'none';
+  document.getElementById('pKids').textContent=x.k.length?'Branches: '+x.k.map(c=>c.l).join(', '):'';
+  ALL.forEach(y=>y.el.classList.toggle('sel',y===sel));
+}
+
+function reset(){ALL.forEach(x=>x.open=false);DATA.open=true;select(DATA);layout();stage.scrollTo({left:0,top:0});}
+document.getElementById('expandAll').addEventListener('click',()=>{ALL.forEach(x=>{if(x.k.length)x.open=true;});layout();});
+document.getElementById('collapseAll').addEventListener('click',()=>{ALL.forEach(x=>x.open=false);layout();});
+document.getElementById('reset').addEventListener('click',reset);
+const ro=new ResizeObserver(()=>layout());ro.observe(stage);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+reset();
+}
+</script>
+</body>
+</html>

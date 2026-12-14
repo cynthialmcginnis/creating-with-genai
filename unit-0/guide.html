@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unit 0 Guide: AI Foundations Review</title>
+</head>
+<body style="font-family: Lato, 'Segoe UI', Arial, sans-serif; font-size: 16px; line-height: 1.6; color: #202122; max-width: 860px; margin: 0 auto; padding: 16px;">
+
+<p style="font-size: 14px; color: #6e7376; letter-spacing: 0.03em; margin: 0 0 4px 0;">Week 0 &nbsp;|&nbsp; Complete before the first class on Wednesday, January 13</p>
+<h1 style="font-size: 28px; font-weight: 400; margin: 0 0 12px 0;">Unit 0 Guide: AI Foundations Review</h1>
+<div style="border-top: 4px solid #a30606; margin-bottom: 20px;"></div>
+
+<p>This course is about generative AI (GenAI). GenAI sits on top of everything you learned in your earlier AI course: machine learning, neural networks, and the difference between the AI we have and the AI we don't. This Guide is a fast review of those foundations. If any of it feels new, slow down here. Week 1 assumes you know it.</p>
+
+<div style="background: #f1f5fb; border-left: 6px solid #a30606; padding: 12px 16px; margin: 20px 0;">
+<p style="margin: 0 0 6px 0;"><strong>Plan on about 1 hour:</strong> three short videos (about 30 minutes) and this Guide (about 25 minutes).</p>
+<p style="margin: 0;">Open your <strong>Unit 0 Journal</strong> before you start. Part 1 asks you to pull key ideas from this Guide as you go.</p>
+</div>
+
+<p><strong>In this Guide:</strong></p>
+<ol>
+<li>The seven types of AI, and the three that exist</li>
+<li>The AI family: how AI, machine learning, deep learning, and GenAI relate</li>
+<li>How machines learn</li>
+<li>Seventy years of AI in one timeline</li>
+<li>Where GenAI fits: predicting versus creating</li>
+<li>Key terms</li>
+</ol>
+
+<!-- 1 -->
+<h2 style="font-size: 22px; color: #a30606; margin: 36px 0 8px 0;">1. The seven types of AI, and the three that exist</h2>
+
+<div style="background: #fff8e6; border-left: 6px solid #fdbd38; padding: 12px 16px; margin: 12px 0 18px 0;">
+<p style="margin: 0 0 4px 0;"><strong>Watch: The 7 Types of AI, and Why We Talk (Mostly) About 3 of Them</strong> (IBM Technology, about 10 minutes, closed-captioned)</p>
+<p style="margin: 0 0 6px 0;"><a href="https://www.youtube.com/watch?v=XFZ-rQ8eeR8" target="_blank" rel="noopener">https://www.youtube.com/watch?v=XFZ-rQ8eeR8</a></p>
+<p style="margin: 0;"><em>Watch for:</em> which types are real today and which are still science fiction.</p>
+</div>
+
+<p>AI can be sorted two ways: by how much it can do (capability) and by how it works (functionality). Together they make seven types.</p>
+
+<p><strong>By capability: how much can it do?</strong></p>
+<ul>
+<li><strong>Narrow AI</strong> does one job well. A spam filter, a face unlock, a chatbot. It cannot step outside its job. A chess program cannot drive a car. <strong>Every AI system that exists today is narrow AI</strong>, including ChatGPT.</li>
+<li><strong>General AI</strong> would learn and reason across any task the way a person can. It does not exist yet.</li>
+<li><strong>Super AI</strong> would exceed humans at nearly everything, including reasoning, creativity, and emotional understanding. It is theoretical.</li>
+</ul>
+
+<p><strong>By functionality: how does it work?</strong></p>
+<ul>
+<li><strong>Reactive machines</strong> respond to what is in front of them and keep no memory. IBM's Deep Blue, which beat chess champion Garry Kasparov in 1997, evaluated each board fresh.</li>
+<li><strong>Limited memory AI</strong> uses recent data and past training to decide. A self-driving car tracks the cars around it for the last few seconds. Chatbots remember the earlier part of your conversation. Most AI you use is this type.</li>
+<li><strong>Theory of mind AI</strong> would understand that people have beliefs, intentions, and emotions. It does not exist.</li>
+<li><strong>Self-aware AI</strong> would have a sense of its own existence. It does not exist.</li>
+</ul>
+
+<p>That is why we talk mostly about three: <strong>narrow AI, reactive machines, and limited memory AI</strong> are the only ones that exist. Everything else is a goal or a fear.</p>
+
+<p>Here is why this matters in this course. A GenAI chatbot can sound warm, confident, and understanding. It is still narrow, limited-memory AI. It predicts likely words. It does not know you, and it does not know whether it is right. Keep that in mind every time an answer sounds smart.</p>
+
+<!-- 2 -->
+<h2 style="font-size: 22px; color: #a30606; margin: 36px 0 8px 0;">2. The AI family: AI, machine learning, deep learning, and GenAI</h2>
+
+<div style="background: #fff8e6; border-left: 6px solid #fdbd38; padding: 12px 16px; margin: 12px 0 18px 0;">
+<p style="margin: 0 0 4px 0;"><strong>Watch: AI, Machine Learning, Deep Learning and Generative AI Explained</strong> (IBM Technology, Jeff Crume, about 10 minutes, closed-captioned)</p>
+<p style="margin: 0 0 6px 0;"><a href="https://www.youtube.com/watch?v=qYNweeDHiyU" target="_blank" rel="noopener">https://www.youtube.com/watch?v=qYNweeDHiyU</a></p>
+<p style="margin: 0;"><em>Watch for:</em> how each term relates to the others. Videos often present these terms one at a time, which makes them sound like four separate technologies. They are not. Use the diagram below to keep them straight.</p>
+</div>
+
+<p><strong>These four terms are not four kinds of technology.</strong> They answer different questions about the same systems. Machine learning and deep learning describe <em>how a system learns</em>. Generative AI describes <em>what a system is built to produce</em>. One system can be all four at once.</p>
+
+<p style="text-align: center; font-size: 15px; margin: 18px 0 0 0;"><strong>Click any underlined term in the diagram to see what it means.</strong> Click it again to close.</p>
+<div style="margin: 18px 0 6px 0;"><div style="position: relative; width: 720px; height: 572px; margin: 0 auto; font-family: Lato, 'Segoe UI', Arial, sans-serif; color: #111;"><div style="position: absolute; left: 14px; top: 14px; width: 691px; height: 538px; background: #eff1f4; border: 3px solid #66738a; border-radius: 34px; box-sizing: border-box;"></div>
+<div style="position: absolute; left: 48px; top: 127px; width: 624px; height: 408px; background: #dfe6f2; border: 3px solid #4f86ea; border-radius: 29px; box-sizing: border-box;"></div>
+<div style="position: absolute; left: 77px; top: 204px; width: 398px; height: 312px; background: rgba(198,221,217,0.85); border: 3px solid #4a9d52; border-radius: 24px; box-sizing: border-box;"></div>
+<div style="position: absolute; left: 202px; top: 317px; width: 442px; height: 178px; background: rgba(164,135,234,0.35); border: 3px solid #9b58ef; border-radius: 24px; box-sizing: border-box;"></div>
+<details style="position: absolute; left: 158px; top: 30px; width: 403px; text-align: center; font-size: 28px; font-weight: 800; line-height: 1.2;"><summary style="cursor: pointer; display: inline; text-decoration: underline dotted #6e7376; text-underline-offset: 3px;">Artificial Intelligence</summary><div style="position: absolute; top: 100%; margin-top: 6px; left: 30px; width: 260px; background: #ffffff; border: 2px solid #a30606; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); padding: 10px 12px; font-size: 14px; font-weight: 400; line-height: 1.45; text-align: left; color: #202122; z-index: 20;"><strong>Artificial Intelligence</strong><br>The whole field. Any computer system that does something we would call intelligent if a person did it, whether it follows rules people wrote or learns from data.</div></details>
+<details style="position: absolute; left: 178px; top: 77px;  text-align: center; font-size: 17px;  line-height: 1.2;"><summary style="cursor: pointer; display: inline; text-decoration: underline dotted #6e7376; text-underline-offset: 3px;">Expert systems</summary><div style="position: absolute; top: 100%; margin-top: 6px; left: 0px; width: 260px; background: #ffffff; border: 2px solid #a30606; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); padding: 10px 12px; font-size: 14px; font-weight: 400; line-height: 1.45; text-align: left; color: #202122; z-index: 20;"><strong>Expert systems</strong><br>Programs built from interviews with human experts, stored as if-then rules. Popular in the 1980s. They fail on any case their rules do not cover.</div></details>
+<details style="position: absolute; left: 312px; top: 77px;  text-align: center; font-size: 17px;  line-height: 1.2;"><summary style="cursor: pointer; display: inline; text-decoration: underline dotted #6e7376; text-underline-offset: 3px;">Search</summary><div style="position: absolute; top: 100%; margin-top: 6px; left: -60px; width: 260px; background: #ffffff; border: 2px solid #a30606; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); padding: 10px 12px; font-size: 14px; font-weight: 400; line-height: 1.45; text-align: left; color: #202122; z-index: 20;"><strong>Search</strong><br>AI that finds an answer by exploring many possible moves or paths, like a chess program looking ahead or a map app finding the fastest route.</div></details>
+<details style="position: absolute; left: 384px; top: 77px;  text-align: center; font-size: 17px;  line-height: 1.2;"><summary style="cursor: pointer; display: inline; text-decoration: underline dotted #6e7376; text-underline-offset: 3px;">Rule-based AI</summary><div style="position: absolute; top: 100%; margin-top: 6px; left: -80px; width: 260px; background: #ffffff; border: 2px solid #a30606; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); padding: 10px 12px; font-size: 14px; font-weight: 400; line-height: 1.45; text-align: left; color: #202122; z-index: 20;"><strong>Rule-based AI</strong><br>AI that follows rules people wrote by hand. Example: approve the loan if income is above a set amount and there are no missed payments.</div></details>
+<details style="position: absolute; left: 206px; top: 146px; width: 307px; text-align: center; font-size: 27px; font-weight: 800; line-height: 1.2;"><summary style="cursor: pointer; display: inline; text-decoration: underline dotted #6e7376; text-underline-offset: 3px;">Machine Learning</summary><div style="position: absolute; top: 100%; margin-top: 6px; left: 40px; width: 260px; background: #ffffff; border: 2px solid #a30606; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); padding: 10px 12px; font-size: 14px; font-weight: 400; line-height: 1.45; text-align: left; color: #202122; z-index: 20;"><strong>Machine Learning</strong><br>AI that learns patterns from data instead of following rules people wrote. Show it thousands of examples and it learns to handle new ones.</div></details>
+<details style="position: absolute; left: 509px; top: 218px;  text-align: center; font-size: 17px;  line-height: 1.2;"><summary style="cursor: pointer; display: inline; text-decoration: underline dotted #6e7376; text-underline-offset: 3px;">Decision trees</summary><div style="position: absolute; top: 100%; margin-top: 6px; left: -150px; width: 260px; background: #ffffff; border: 2px solid #a30606; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); padding: 10px 12px; font-size: 14px; font-weight: 400; line-height: 1.45; text-align: left; color: #202122; z-index: 20;"><strong>Decision trees</strong><br>A model that decides through a chain of yes-or-no questions, like a flowchart. Easy for people to read and explain.</div></details>
+<details style="position: absolute; left: 523px; top: 250px;  text-align: center; font-size: 17px;  line-height: 1.2;"><summary style="cursor: pointer; display: inline; text-decoration: underline dotted #6e7376; text-underline-offset: 3px;">Regression</summary><div style="position: absolute; top: 100%; margin-top: 6px; left: -150px; width: 260px; background: #ffffff; border: 2px solid #a30606; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); padding: 10px 12px; font-size: 14px; font-weight: 400; line-height: 1.45; text-align: left; color: #202122; z-index: 20;"><strong>Regression</strong><br>A model that predicts a number, such as a house price or tomorrow's temperature, from patterns in past data.</div></details>
+<details style="position: absolute; left: 182px; top: 226px; width: 187px; text-align: center; font-size: 23px; font-weight: 800; line-height: 1.2;"><summary style="cursor: pointer; display: inline; text-decoration: underline dotted #6e7376; text-underline-offset: 3px;">Deep Learning</summary><div style="position: absolute; top: 100%; margin-top: 6px; left: 0px; width: 260px; background: #ffffff; border: 2px solid #a30606; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); padding: 10px 12px; font-size: 14px; font-weight: 400; line-height: 1.45; text-align: left; color: #202122; z-index: 20;"><strong>Deep Learning</strong><br>Machine learning that uses neural networks with many layers. It handles messy data like images, sound, and language.</div></details>
+<details style="position: absolute; left: 187px; top: 266px;  text-align: center; font-size: 17px;  line-height: 1.2;"><summary style="cursor: pointer; display: inline; text-decoration: underline dotted #6e7376; text-underline-offset: 3px;">CNNs</summary><div style="position: absolute; top: 100%; margin-top: 6px; left: 0px; width: 260px; background: #ffffff; border: 2px solid #a30606; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); padding: 10px 12px; font-size: 14px; font-weight: 400; line-height: 1.45; text-align: left; color: #202122; z-index: 20;"><strong>CNNs</strong><br>Convolutional neural networks. Deep learning models built for images. Face unlock and photo tagging use them.</div></details>
+<details style="position: absolute; left: 250px; top: 266px;  text-align: center; font-size: 17px;  line-height: 1.2;"><summary style="cursor: pointer; display: inline; text-decoration: underline dotted #6e7376; text-underline-offset: 3px;">Deep classifiers</summary><div style="position: absolute; top: 100%; margin-top: 6px; left: 0px; width: 260px; background: #ffffff; border: 2px solid #a30606; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); padding: 10px 12px; font-size: 14px; font-weight: 400; line-height: 1.45; text-align: left; color: #202122; z-index: 20;"><strong>Deep classifiers</strong><br>Deep learning models that sort inputs into categories, such as spam or not spam, or which word someone just spoke.</div></details>
+<details style="position: absolute; left: 317px; top: 331px; width: 221px; text-align: center; font-size: 21px; font-weight: 800; line-height: 1.2;"><summary style="cursor: pointer; display: inline; text-decoration: underline dotted #6e7376; text-underline-offset: 3px;">Generative Models</summary><div style="position: absolute; top: 100%; margin-top: 6px; left: -40px; width: 260px; background: #ffffff; border: 2px solid #a30606; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); padding: 10px 12px; font-size: 14px; font-weight: 400; line-height: 1.45; text-align: left; color: #202122; z-index: 20;"><strong>Generative Models</strong><br>Models that create new data instead of only labeling it. "Generative" describes what a model produces, not how it learns, so this box crosses the deep learning line.</div></details>
+<details style="position: absolute; left: 266px; top: 377px;  text-align: center; font-size: 19px; font-weight: 800; line-height: 1.2;"><summary style="cursor: pointer; display: inline; text-decoration: underline dotted #6e7376; text-underline-offset: 3px;">Modern GenAI</summary><div style="position: absolute; bottom: 100%; margin-bottom: 6px; left: 0px; width: 260px; background: #ffffff; border: 2px solid #a30606; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); padding: 10px 12px; font-size: 14px; font-weight: 400; line-height: 1.45; text-align: left; color: #202122; z-index: 20;"><strong>Modern GenAI</strong><br>Generative models built with deep learning. This is what people mean by GenAI today: tools that write, draw, compose, and talk.</div></details>
+<details style="position: absolute; left: 286px; top: 415px;  text-align: center; font-size: 17px;  line-height: 1.2;"><summary style="cursor: pointer; display: inline; text-decoration: underline dotted #6e7376; text-underline-offset: 3px;">LLMs</summary><div style="position: absolute; bottom: 100%; margin-bottom: 6px; left: 0px; width: 260px; background: #ffffff; border: 2px solid #a30606; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); padding: 10px 12px; font-size: 14px; font-weight: 400; line-height: 1.45; text-align: left; color: #202122; z-index: 20;"><strong>LLMs</strong><br>Large language models. They write by predicting the next word, one word at a time. ChatGPT, Claude, and Gemini run on LLMs.</div></details>
+<details style="position: absolute; left: 346px; top: 415px;  text-align: center; font-size: 17px;  line-height: 1.2;"><summary style="cursor: pointer; display: inline; text-decoration: underline dotted #6e7376; text-underline-offset: 3px;">GANs</summary><div style="position: absolute; bottom: 100%; margin-bottom: 6px; left: -60px; width: 260px; background: #ffffff; border: 2px solid #a30606; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); padding: 10px 12px; font-size: 14px; font-weight: 400; line-height: 1.45; text-align: left; color: #202122; z-index: 20;"><strong>GANs</strong><br>Generative adversarial networks. Two networks compete: one makes fakes, the other tries to catch them. Both improve until the fakes look real.</div></details>
+<details style="position: absolute; left: 269px; top: 446px;  text-align: center; font-size: 17px;  line-height: 1.2;"><summary style="cursor: pointer; display: inline; text-decoration: underline dotted #6e7376; text-underline-offset: 3px;">Diffusion models</summary><div style="position: absolute; bottom: 100%; margin-bottom: 6px; left: 0px; width: 260px; background: #ffffff; border: 2px solid #a30606; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); padding: 10px 12px; font-size: 14px; font-weight: 400; line-height: 1.45; text-align: left; color: #202122; z-index: 20;"><strong>Diffusion models</strong><br>Image generators that start from random noise and remove it step by step until a picture appears. Midjourney and Adobe Firefly work this way.</div></details>
+<details style="position: absolute; left: 509px; top: 384px; width: 110px; text-align: center; font-size: 17px;  line-height: 1.2;"><summary style="cursor: pointer; display: inline; text-decoration: underline dotted #6e7376; text-underline-offset: 3px;">Classical<br>generative models</summary><div style="position: absolute; bottom: 100%; margin-bottom: 6px; left: -130px; width: 260px; background: #ffffff; border: 2px solid #a30606; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); padding: 10px 12px; font-size: 14px; font-weight: 400; line-height: 1.45; text-align: left; color: #202122; z-index: 20;"><strong>Classical<br>generative models</strong><br>Older statistical models that generated data long before deep learning, such as Gaussian mixture models. They show GenAI is not only deep learning.</div></details>
+</div></div>
+<p style="font-size: 14px; color: #6e7376; margin: 8px 0 20px 0;"><strong>How to read this diagram.</strong> Each box sits inside the one around it, except Generative Models. That purple box crosses the edge of Deep Learning because "generative" describes what a model produces, not how it learns. Where it overlaps Deep Learning, you find modern GenAI: LLMs like ChatGPT, GANs, and diffusion models that make images. The small part outside Deep Learning holds classical generative models, older statistical methods that generated data long before deep learning existed.</p>
+
+<p><strong>Each term answers a different question:</strong></p>
+<table style="border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0;">
+<tr>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left; width: 24%;">Term</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left; width: 34%;">The question it answers</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left;">Plain answer</th>
+</tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;"><strong>Artificial intelligence</strong></td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">What is the broad field?</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">Any computer system that does something we would call intelligent if a person did it.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;"><strong>Machine learning</strong></td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">How does the system get its skills?</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">It learns patterns from data instead of following rules people wrote.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;"><strong>Deep learning</strong></td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">What kind of learning engine does it use?</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">Neural networks with many layers. They handle messy data like images, sound, and language.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;"><strong>Generative AI</strong></td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">What is the system built to produce?</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">New content: text, images, audio, video, and code.</td></tr>
+</table>
+
+<p><strong>Real systems, sorted.</strong> A check means the system belongs in that category. Read across each row.</p>
+<table style="border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0;">
+<tr>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left;">System</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: center; width: 11%;">AI</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: center; width: 11%;">ML</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: center; width: 11%;">DL</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: center; width: 11%;">GenAI</th>
+</tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">Rule-based expert system that approves loans</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; text-align: center; font-weight: 700; color: #1a7f37;">&#10003;</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;"></td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;"></td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;"></td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">Spam filter built with a decision tree</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; text-align: center; font-weight: 700; color: #1a7f37;">&#10003;</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; text-align: center; font-weight: 700; color: #1a7f37;">&#10003;</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;"></td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;"></td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">CNN that recognizes faces in photos</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; text-align: center; font-weight: 700; color: #1a7f37;">&#10003;</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; text-align: center; font-weight: 700; color: #1a7f37;">&#10003;</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; text-align: center; font-weight: 700; color: #1a7f37;">&#10003;</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;"></td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">ChatGPT</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; text-align: center; font-weight: 700; color: #1a7f37;">&#10003;</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; text-align: center; font-weight: 700; color: #1a7f37;">&#10003;</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; text-align: center; font-weight: 700; color: #1a7f37;">&#10003;</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; text-align: center; font-weight: 700; color: #1a7f37;">&#10003;</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">Image generator such as Midjourney or Adobe Firefly</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; text-align: center; font-weight: 700; color: #1a7f37;">&#10003;</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; text-align: center; font-weight: 700; color: #1a7f37;">&#10003;</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; text-align: center; font-weight: 700; color: #1a7f37;">&#10003;</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px; text-align: center; font-weight: 700; color: #1a7f37;">&#10003;</td></tr>
+</table>
+<p>Notice the last two rows. ChatGPT is AI, machine learning, deep learning, and GenAI all at the same time. Nothing about it is "instead of" machine learning.</p>
+
+<p><strong>The better comparison is predictive versus generative.</strong> People often say "machine learning versus generative AI." That comparison is wrong, because GenAI is machine learning. The real split is what the system produces:</p>
+<ul>
+<li><strong>Predictive AI</strong> outputs a label, a number, or a decision. Is this transaction fraud? What will this house sell for? Which show should play next? Most AI in the world still does this.</li>
+<li><strong>Generative AI</strong> outputs something new. Write a cover letter. Draw a poster. Compose a jingle.</li>
+</ul>
+
+<p><strong>Where foundation models fit.</strong> A foundation model is a very large deep learning model trained on huge amounts of general data, then adapted to many tasks. The model behind ChatGPT is one. Foundation models are why GenAI became so capable so fast. You will study them in Week 6.</p>
+
+<p><strong>The takeaway:</strong> GenAI is a capability that machine learning gained, not a replacement for it. It runs on the same ideas, scaled up with far more data and computing power.</p>
+
+<p>GenAI also brought new problems. The same tools that write a helpful email can write a convincing scam. The tools that make product images can make <strong>deepfakes</strong>: fake images, audio, or video of real people. You will study these risks in Week 5.</p>
+
+<!-- 3 -->
+<h2 style="font-size: 22px; color: #a30606; margin: 36px 0 8px 0;">3. How machines learn</h2>
+
+<div style="background: #fff8e6; border-left: 6px solid #fdbd38; padding: 12px 16px; margin: 12px 0 18px 0;">
+<p style="margin: 0 0 4px 0;"><strong>Watch: Google's AI Course for Beginners (in 10 Minutes)</strong> (Jeff Su, about 10 minutes)</p>
+<p style="margin: 0 0 6px 0;"><a href="https://www.youtube.com/watch?v=Yq0QkCxoTHM" target="_blank" rel="noopener">https://www.youtube.com/watch?v=Yq0QkCxoTHM</a></p>
+<p style="margin: 0;"><em>Watch for:</em> the difference between supervised and unsupervised learning, and between discriminative and generative models. The video mentions Google Bard. Google has since renamed it Gemini.</p>
+</div>
+
+<p>Machine learning means a computer finds patterns in data and uses them to make decisions about new data. The way it learns depends on what kind of data it gets.</p>
+
+<ul>
+<li><strong>Supervised learning</strong> uses <strong>labeled</strong> data: examples where the right answer is attached. Show a model 10,000 photos labeled "dog" or "cat," and it learns to label new photos. Predicting a number, like a house price, is called <strong>regression</strong>. Predicting a category, like spam or not spam, is called <strong>classification</strong>.</li>
+<li><strong>Unsupervised learning</strong> uses <strong>unlabeled</strong> data. The model finds groups on its own. A store might feed in customer purchase histories and discover three kinds of shoppers nobody had named. Finding groups this way is called <strong>clustering</strong>.</li>
+<li><strong>Semi-supervised learning</strong> mixes a small amount of labeled data with a large amount of unlabeled data. A bank might label 1,000 transactions as fraud or not fraud, then let the model learn from millions of unlabeled ones.</li>
+</ul>
+
+<p><strong>Building a model</strong> follows the same basic steps every time:</p>
+<ol>
+<li><strong>Collect and clean data.</strong> Bad data makes a bad model. This step usually takes the most time.</li>
+<li><strong>Split the data.</strong> Most of it trains the model. A held-back portion tests it on examples it has never seen.</li>
+<li><strong>Train.</strong> The model adjusts itself to reduce its errors on the training data.</li>
+<li><strong>Test.</strong> Check the model on the held-back data. A model that aces training but fails the test has memorized instead of learned.</li>
+<li><strong>Deploy and monitor.</strong> Put it to work and watch for drift as the real world changes.</li>
+</ol>
+<p>When these steps are linked so data flows through them automatically, that chain is called a <strong>pipeline</strong>.</p>
+
+<p><strong>Neural networks</strong> are the engine of deep learning. The simplest one, a <strong>perceptron</strong>, takes inputs, multiplies each by a weight that says how important it is, adds them up, and makes a yes-or-no decision. Stack many layers of these units and you get a deep neural network. The network learns through <strong>backpropagation</strong>: it makes a guess, measures how wrong it was, and nudges every weight a little to be less wrong next time. Repeat that millions of times and the network gets good.</p>
+
+<p>Not every model is a neural network. A <strong>decision tree</strong> asks a chain of yes-or-no questions, like a flowchart: Is the transaction over $500? Is it in a new country? Each answer leads to the next question until it reaches a decision. Decision trees are easy for people to read, which makes them useful when you need to explain a decision.</p>
+
+<!-- 4 -->
+<h2 style="font-size: 22px; color: #a30606; margin: 36px 0 8px 0;">4. Seventy years of AI in one timeline</h2>
+<p>GenAI did not appear out of nowhere in 2022. It is the latest step in a long climb, with two long stalls along the way.</p>
+
+<table style="border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0;">
+<tr>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left; width: 16%;">When</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left;">What happened</th>
+</tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">1950</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Alan Turing asks whether machines can think and proposes a test: can a machine hold a conversation you cannot tell apart from a person's?</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">1956</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">A summer workshop at Dartmouth College coins the term "artificial intelligence."</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">1958</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Frank Rosenblatt builds the perceptron, the first neural network that learns from examples.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">1970s to 1980s</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;"><strong>Expert systems</strong>, rule-based programs built from interviews with human experts, spread through business. They are brittle: they fail on any case their rules did not cover. Funding collapses twice in periods called <strong>AI winters</strong>.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">1986</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Backpropagation is popularized, making it practical to train neural networks with several layers.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">1997</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">IBM's Deep Blue beats world chess champion Garry Kasparov.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">2012</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">A deep <strong>convolutional neural network</strong> (CNN), a type built for images, wins a major image recognition contest by a wide margin. Deep learning takes off.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">2017</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Google researchers introduce the <strong>transformer</strong>, the architecture behind nearly every large language model today.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px; vertical-align: top;">2022</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">OpenAI releases ChatGPT. GenAI goes mainstream.</td></tr>
+</table>
+
+<p>Notice the pattern. The big leaps came when three things lined up: better methods, more data, and faster computers. The ideas behind neural networks are almost seventy years old. They only worked at scale once the data and the computing power caught up.</p>
+
+<!-- 5 -->
+<h2 style="font-size: 22px; color: #a30606; margin: 36px 0 8px 0;">5. Where GenAI fits: predicting versus creating</h2>
+<p>The Jeff Su video draws a line that this whole course builds on.</p>
+<ul>
+<li>A <strong>discriminative model</strong> sorts or labels things. This is predictive AI from Section 2. Given an email, it answers: spam or not spam? Given a photo, it answers: cat or dog?</li>
+<li>A <strong>generative model</strong> creates something new. Asked for a cat, it draws a cat that never existed. Asked for an email, it writes one.</li>
+</ul>
+<p>Here is a quick test. If the output is a number, a label, or a category, the model is not generative. If the output is new text, an image, audio, or video, it is.</p>
+
+<p><strong>Large language models (LLMs)</strong> are the generative models behind chatbots. They are built in two stages:</p>
+<ol>
+<li><strong>Pre-training.</strong> The model reads an enormous amount of text and learns to predict the next word. It is like a dog learning general commands: sit, stay, come.</li>
+<li><strong>Fine-tuning.</strong> The model is then trained further on a smaller, focused set of data so it does a specific job well, such as medical questions, legal documents, or customer service. It is like that same dog getting extra training to become a guide dog.</li>
+</ol>
+<p>You will go much deeper into how LLMs work in Weeks 1 and 2. For now, hold on to one fact: an LLM writes by predicting likely next words. That explains both its strength, which is fluent writing on almost any topic, and its biggest weakness, which is stating false things with complete confidence.</p>
+
+<!-- 6 -->
+<h2 style="font-size: 22px; color: #a30606; margin: 36px 0 8px 0;">6. Key terms</h2>
+<table style="border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0;">
+<tr>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left; width: 28%;">Term</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left;">Plain-language meaning</th>
+</tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Narrow AI</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">AI that does one job. All AI that exists today.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">General AI / Super AI</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">AI that matches / exceeds humans at everything. Neither exists.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Rule-based system</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">AI that follows rules people wrote by hand.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Machine learning</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">AI that learns patterns from data.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Supervised / unsupervised learning</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Learning from labeled examples / finding groups in unlabeled data.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Regression / classification / clustering</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Predicting a number / predicting a category / finding groups.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Neural network</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Layers of simple units that pass weighted signals to each other.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Perceptron</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">The simplest neural network unit: weigh the inputs, add them up, decide.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Backpropagation</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">How a neural network learns: measure the error, nudge the weights, repeat.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Deep learning</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Machine learning with many-layered neural networks.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">CNN</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">A neural network built for images.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Decision tree</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">A model that decides through a chain of yes-or-no questions.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Pipeline</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">The linked steps that move data from collection to a working model.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Foundation model</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">A huge model trained on general data, then adapted to many tasks.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Predictive AI / generative AI</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">AI that outputs a label, number, or decision / AI that outputs new content.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Discriminative / generative model</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">A model that labels things / a model that creates new things.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Large language model (LLM)</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">A generative model that writes by predicting the next word.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Pre-training / fine-tuning</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Broad general training / focused training for a specific job.</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Deepfake</td><td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Fake image, audio, or video of a real person made with GenAI.</td></tr>
+</table>
+
+<!-- References -->
+<h2 style="font-size: 22px; color: #a30606; margin: 36px 0 8px 0;">References</h2>
+<p style="font-size: 14px; color: #6e7376;">This Guide draws on the sources below. The two IBM Developer articles are optional if you want more depth.</p>
+<div style="font-size: 15px;">
+<p style="padding-left: 36px; text-indent: -36px; margin: 0 0 10px 0;">IBM Developer. (2021, May 20). <em>A beginner's guide to artificial intelligence and machine learning</em>. <a href="https://developer.ibm.com/learningpaths/get-started-artificial-intelligence/ai-basics/ai-beginners-guide/" target="_blank" rel="noopener">https://developer.ibm.com/learningpaths/get-started-artificial-intelligence/ai-basics/ai-beginners-guide/</a></p>
+<p style="padding-left: 36px; text-indent: -36px; margin: 0 0 10px 0;">IBM Technology. (2023, November 10). <em>The 7 types of AI - and why we talk (mostly) about 3 of them</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=XFZ-rQ8eeR8" target="_blank" rel="noopener">https://www.youtube.com/watch?v=XFZ-rQ8eeR8</a></p>
+<p style="padding-left: 36px; text-indent: -36px; margin: 0 0 10px 0;">IBM Technology. (2024, August 5). <em>AI, machine learning, deep learning and generative AI explained</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=qYNweeDHiyU" target="_blank" rel="noopener">https://www.youtube.com/watch?v=qYNweeDHiyU</a></p>
+<p style="padding-left: 36px; text-indent: -36px; margin: 0 0 10px 0;">Madhavan, S., Sturdevant, M., &amp; Kienzler, R. (2019, December 4). <em>Introduction to machine learning</em>. IBM Developer. <a href="https://developer.ibm.com/learningpaths/get-started-artificial-intelligence/ai-basics/introduction-to-machine-learning/" target="_blank" rel="noopener">https://developer.ibm.com/learningpaths/get-started-artificial-intelligence/ai-basics/introduction-to-machine-learning/</a></p>
+<p style="padding-left: 36px; text-indent: -36px; margin: 0 0 10px 0;">Su, J. (2023, November 14). <em>Google's AI course for beginners (in 10 minutes)!</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=Yq0QkCxoTHM" target="_blank" rel="noopener">https://www.youtube.com/watch?v=Yq0QkCxoTHM</a></p>
+</div>
+
+</body>
+</html>
