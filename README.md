@@ -45,6 +45,7 @@ Turn on Pages once: Settings > Pages > Deploy from a branch > `main` / root.
 | Page | Link to put in the LMS |
 |---|---|
 | AI mind map (Unit 0) | https://cynthialmcginnis.github.io/creating-with-genai/unit-0/ai-mind-map.html |
+| Inside a GenAI Tool (Unit 3) | https://cynthialmcginnis.github.io/creating-with-genai/unit-3/genai-tool-layers.html |
 
 Add a row here each time a unit adds an interactive page.
 

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unit 1 Guide: How GenAI Works</title>
+</head>
+<body style="font-family: Lato, 'Segoe UI', Arial, sans-serif; font-size: 16px; line-height: 1.6; color: #202122; max-width: 860px; margin: 0 auto; padding: 16px;">
+
+<p style="font-size: 14px; color: #6e7376; letter-spacing: 0.03em; margin: 0 0 4px 0;">Week 1 &nbsp;|&nbsp; January 13 to January 19, 2027 &nbsp;|&nbsp; About 70 minutes</p>
+<h1 style="font-size: 28px; font-weight: 400; margin: 0 0 12px 0;">Unit 1 Guide: How GenAI Works</h1>
+<div style="border-top: 4px solid #a30606; margin-bottom: 20px;"></div>
+
+<div style="background: #f1f5fb; border-left: 6px solid #a30606; padding: 12px 16px; margin: 20px 0;">
+<p style="margin: 0 0 8px 0;"><strong>Open your Unit 1 Journal before you start.</strong> This Guide covers six ideas, and the Journal follows them in order:</p>
+<ol style="margin: 0 0 0 20px; padding: 0;">
+<li>Generating versus classifying</li>
+<li>The four engines behind GenAI</li>
+<li>Inside a large language model</li>
+<li>Why GenAI makes things up</li>
+<li>The model landscape: proprietary and open-weight</li>
+<li>GenAI at work, and what can go wrong</li>
+</ol>
+<p style="margin: 8px 0 0 0;">Each section ends with a <strong>Check yourself</strong> box. Those questions match your Unit 1 Journal.</p>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h2 style="font-size: 24px; color: #a30606; margin: 36px 0 12px 0;">1. Generating versus classifying</h2>
+
+<p>Most of the AI you used before 2022 sorted things. GenAI makes things. This course is about the making kind.</p>
+
+<p>Think about your email. A spam filter reads a message and puts it in one of two bins: spam or not spam. It never writes an email. An email assistant does the opposite. You give it three bullet points, and it writes the whole message. Both are AI and both learned from millions of emails, but they learned different things.</p>
+
+<p>Computer scientists call the sorting kind a <strong>discriminative model</strong>. It learns the boundary between categories. Show it enough labeled examples and it learns to say "cat" or "dog," "fraud" or "normal," "will cancel" or "will stay." Banks, hospitals, and streaming services have used these models for years.</p>
+
+<p>The making kind is a <strong>generative model</strong>. It learns what the data itself looks like: which words follow which, which pixels sit next to which, how a voice rises at the end of a question. Once it has learned those patterns, it can produce new examples that follow them. That is what "generative" means.</p>
+
+<p>Here is a simple way to hold the difference. A discriminative model learns to answer the question "Which group does this belong to?" A generative model learns the answer to "What does this kind of thing usually look like?" and then makes one.</p>
+
+<table style="border-collapse: collapse; width: 100%; font-size: 15px; margin: 16px 0;">
+<tr>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left; width: 22%;">&nbsp;</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left;">Discriminative model</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left;">Generative model</th>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">Job</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Sort, label, or predict a value</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Create new content</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">What it learns</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">The line between categories</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">The patterns of the data itself</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">Output</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">A label, a score, or a number</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Text, images, audio, video, or code</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">Everyday examples</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Spam filter, fraud alert on your card, face unlock on your phone, a movie recommendation score</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Chatbot answer, AI-generated image, cloned voice, code suggestion</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">How you judge it</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Was the label right? Accuracy is easy to measure.</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Is the output useful, true, and original? Much harder to measure.</td>
+</tr>
+</table>
+
+<p>GenAI mistakes are harder to spot than sorting mistakes. When a spam filter fails, the error is obvious because a junk email lands in your inbox. When a generative model fails, the result can look polished and still be wrong. Learning to catch those hidden failures is a skill you will build all term.</p>
+
+<p>The line between the two is not always clean. Many real products combine them. A photo app might use a discriminative model to find faces and a generative model to remove a stranger from the background. A chatbot uses generative models to write, but companies often add discriminative models that flag unsafe requests before the chatbot answers.</p>
+
+<div style="background: #fff8e6; border-left: 6px solid #fdbd38; padding: 12px 16px; margin: 20px 0;">
+<p style="margin: 0 0 6px 0; font-weight: bold; color: #a30606;">Check yourself</p>
+<p style="margin: 0;">Your bank texts you: "Did you just spend $412 at an electronics store?" Then a chatbot on the bank's site helps you dispute the charge. Which part is discriminative, and which is generative? How do you know?</p>
+</div>
+
+<!-- ============ SECTION 2 ============ -->
+<h2 style="font-size: 24px; color: #a30606; margin: 36px 0 12px 0;">2. The four engines behind GenAI</h2>
+
+<p>GenAI is a family of four technologies, not a single one. A chatbot that writes your email and an app that draws your logo run on different designs, called engines, and each engine makes its own kind of mistake. A text engine might invent a fact, while an image engine might give a person six fingers. You don't need the math behind these engines, but knowing which one powers your tool tells you what errors to look for.</p>
+
+<h3 style="font-size: 19px; color: #202122; margin: 24px 0 8px 0;">Generative Adversarial Networks (GANs): the forger and the detective</h3>
+<p>A GAN pits two neural networks against each other. One is a forger. It tries to make fake images that look real. The other is a detective. It looks at a mix of real and fake images and tries to spot the fakes. Every time the detective catches a fake, the forger learns what gave it away. Every time a fake slips through, the detective learns what it missed. After thousands of rounds, the forger gets very good.</p>
+<p>Ian Goodfellow and colleagues introduced GANs in 2014. They produced the first startlingly realistic fake faces and launched the "deepfake" era. GANs are fast, but they are hard to train and tend to produce a narrow range of outputs. Most newer image tools have moved on to diffusion.</p>
+
+<h3 style="font-size: 19px; color: #202122; margin: 24px 0 8px 0;">Variational Autoencoders (VAEs): compress, then rebuild</h3>
+<p>A VAE learns to squeeze an image down to a short summary, then rebuild the image from that summary. Think of describing a friend's face to a sketch artist in ten words. To make that work, the model must learn which features matter most. Once it has learned that compressed "description space," you can pick a new point in it and rebuild something that never existed.</p>
+<p>VAEs rarely appear as products on their own. They show up as a working part inside other systems, including many diffusion image generators.</p>
+
+<h3 style="font-size: 19px; color: #202122; margin: 24px 0 8px 0;">Diffusion models: start with static, remove it step by step</h3>
+<p>Diffusion models learn by destroying images. During training, the model takes a real photo and adds random noise a little at a time until the photo is pure static, like an old TV with no signal. The model learns to reverse each step: given a slightly noisy image, predict what it looked like a step earlier.</p>
+<p>To generate, the model starts from fresh static and removes noise step by step. Your text prompt steers each step. "A golden retriever on a beach at sunset" pushes the cleanup toward dog shapes, sand colors, and warm light. Diffusion powers most of today's image and video generators. When an image tool gives a person six fingers, that's a diffusion model rebuilding something it has seen in many positions without fully learning how hands are built.</p>
+
+<h3 style="font-size: 19px; color: #202122; margin: 24px 0 8px 0;">Transformers: the engine behind chatbots</h3>
+<p>Transformers were introduced in a 2017 Google paper titled "Attention Is All You Need." They process a whole sequence at once and work out how each piece relates to every other piece. That makes them very good with language, where the meaning of a word depends on the words around it.</p>
+<p>Every major chatbot runs on a transformer. So do code assistants, translation tools, and many music and speech generators. A <strong>large language model (LLM)</strong> is a transformer trained on an enormous amount of text. Section 3 opens one up.</p>
+
+<table style="border-collapse: collapse; width: 100%; font-size: 15px; margin: 16px 0;">
+<tr>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left;">Engine</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left;">Core idea</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left;">Where you meet it</th>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">GAN</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Forger versus detective</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Deepfake faces, photo upscaling, some filters</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">VAE</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Compress, then rebuild</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Inside image generators, anomaly detection</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">Diffusion</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Remove noise step by step</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Image and video generators</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">Transformer</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Attention: relate every piece to every other piece</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Chatbots, code assistants, translation, speech, music</td>
+</tr>
+</table>
+
+<p>Many current tools combine engines. Tools that take in and produce several kinds of content (text, images, audio) are called <strong>multimodal</strong>. The chatbot you type into is also more than its model. The company wraps the model in hidden instructions, safety checks, and extra tools like web search, and you only see the final output. Units 3 and 4 show you what happens inside that wrapper.</p>
+
+<div style="background: #fff8e6; border-left: 6px solid #fdbd38; padding: 12px 16px; margin: 20px 0;">
+<p style="margin: 0 0 6px 0; font-weight: bold; color: #a30606;">Check yourself</p>
+<p style="margin: 0;">Explain diffusion to a 12-year-old in three sentences without using the words "noise" or "model."</p>
+</div>
+
+<!-- ============ SECTION 3 ============ -->
+<h2 style="font-size: 24px; color: #a30606; margin: 36px 0 12px 0;">3. Inside a large language model</h2>
+
+<p>An LLM does one thing: it predicts the next small piece of text. Everything else follows from that one ability, repeated very fast and at enormous scale. This section walks through what happens after you press Enter.</p>
+
+<h3 style="font-size: 19px; color: #202122; margin: 24px 0 8px 0;">Step 1: Your words become tokens</h3>
+<p>An LLM doesn't read words. It reads <strong>tokens</strong>, which are chunks of text. A common word like "the" is one token. A longer or rarer word gets split. "Unbelievable" might become "un," "believ," and "able." Spaces and punctuation count too. In English, one token averages about three-quarters of a word, so 100 tokens is roughly 75 words.</p>
+<p>Tokens explain some odd behavior. Ask an LLM how many r's are in "strawberry" and it may get it wrong. It never saw the letters. It saw a couple of tokens. Tokens also set prices and limits. Companies that pay for GenAI pay by the token, and every model has a maximum number of tokens it can handle at once.</p>
+
+<h3 style="font-size: 19px; color: #202122; margin: 24px 0 8px 0;">Step 2: Tokens become numbers that carry meaning</h3>
+<p>Computers work with numbers, so each token is turned into a long list of numbers called an <strong>embedding</strong>. Tokens with similar meanings get similar lists. "Dog" and "puppy" land close together. "Dog" and "spreadsheet" land far apart. The model learns these positions during training. Nobody types them in.</p>
+
+<h3 style="font-size: 19px; color: #202122; margin: 24px 0 8px 0;">Step 3: Attention works out what relates to what</h3>
+<p>Read these two sentences:</p>
+<ul style="margin: 0 0 12px 20px; padding: 0;">
+<li>The dog chased the ball until <em>it</em> was exhausted.</li>
+<li>The dog chased the ball until <em>it</em> rolled under the porch.</li>
+</ul>
+<p>You know instantly that the first "it" is the dog and the second is the ball. You used the words around "it" to decide. <strong>Attention</strong> is the transformer's version of that skill. For every token, the model scores how much every other token in the text should influence it. "Exhausted" pulls "it" toward the dog. "Rolled" pulls it toward the ball. The model runs many layers of attention, each building a richer picture of what the text means.</p>
+
+<h3 style="font-size: 19px; color: #202122; margin: 24px 0 8px 0;">Step 4: The model predicts the next token</h3>
+<p>After all those layers, the model produces a probability for every token it knows. Suppose your text so far is "I'll have a peanut butter and." The model's top choices might look like this:</p>
+
+<table style="border-collapse: collapse; width: 60%; font-size: 15px; margin: 12px 0 16px 0;">
+<tr>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 6px 10px; text-align: left;">Next token</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 6px 10px; text-align: left;">Probability</th>
+</tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">jelly</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">78%</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">banana</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">9%</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">honey</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">5%</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">pickle</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">1%</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">everything else</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">7%</td></tr>
+</table>
+<p style="font-size: 14px; color: #6e7376; margin-top: -8px;">These numbers are illustrative. Real models choose among tens of thousands of tokens.</p>
+
+<p>The model picks one token, adds it to the text, and runs the whole process again to pick the next one. A 300-word answer means roughly 400 rounds of prediction. That's why chatbot answers appear word by word on your screen. You are watching the predictions happen.</p>
+
+<h3 style="font-size: 19px; color: #202122; margin: 24px 0 8px 0;">Step 5: Temperature decides how adventurous the pick is</h3>
+<p>The model doesn't always take the top choice. A setting called <strong>temperature</strong> controls how much randomness goes into the pick. At low temperature, the model almost always takes "jelly." Output is predictable and safe, good for summaries and facts. At high temperature, "banana" and "pickle" get real chances. Output is more surprising, good for brainstorming and fiction, and more likely to wander off track.</p>
+<p>Think of each pick as a roll of weighted dice: "jelly" comes up about 78% of the time, "banana" about 9%. Temperature sets how lopsided the dice are. The setting stays the same, but every token is a new roll, and one different roll early on changes every word after it. This is why you can paste the same prompt into the same chatbot twice and get two different answers. You can't change the temperature in most chatbots. The company sets it for you behind the scenes, usually high enough that answers vary. Developers who build their own tools on a model can set it themselves.</p>
+
+<h3 style="font-size: 19px; color: #202122; margin: 24px 0 8px 0;">The context window: the model's working memory</h3>
+<p>The <strong>context window</strong> is the maximum amount of text the model can consider at once: your prompt, any files you upload, the conversation so far, and its own reply. Early chatbots held a few thousand tokens. Some current models hold hundreds of thousands, and a few hold a million or more. That is enough for several novels.</p>
+<p>When a conversation outgrows the window, the oldest parts fall out. That's why a long chat can "forget" instructions you gave at the start. The model doesn't remember you between conversations either, unless the product adds a separate memory feature.</p>
+
+<h3 style="font-size: 19px; color: #202122; margin: 24px 0 8px 0;">How an LLM gets trained: three stages</h3>
+<p>An LLM goes through three stages before you ever type a prompt.</p>
+
+<table style="border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0;">
+<tr>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left; width: 22%;">Stage</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left;">What happens</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left; width: 30%;">What it gives the model</th>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">1. Pretraining</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">The model reads a huge collection of text (websites, books, code, articles) and practices predicting the next token, trillions of times. Each wrong guess nudges billions of internal numbers, called <strong>parameters</strong>, a tiny bit.</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Grammar, facts, writing styles, reasoning patterns. Also every bias and error in its reading material.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">2. Instruction tuning</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">People write thousands of example requests with high-quality answers. The model trains on those examples.</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">It learns to follow instructions and answer questions instead of just continuing your text.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">3. Reinforcement learning from human feedback (RLHF)</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">The model writes several answers to the same prompt. People rank them from best to worst. The model is rewarded for producing the kinds of answers people prefer.</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Helpfulness, politeness, refusing harmful requests. Also a tendency to sound confident and agreeable, because people reward that.</td>
+</tr>
+</table>
+
+<p>Stage 1 explains why a model that just finished pretraining is strange to talk to. Ask it "What is the capital of France?" and it might reply with three more quiz questions, because quiz pages on the web look like that. Stages 2 and 3 turn a text predictor into an assistant. OpenAI described this three-stage recipe in 2022, and it became the standard approach for chatbots.</p>
+
+<p>Stage 3 is where reinforcement learning enters GenAI. Reinforcement learning means learning from rewards and penalties. You saw it in Unit 0 as the technique behind game-playing systems. Here, the reward comes from human rankings.</p>
+
+<p>Some newer models add a fourth habit: they "think" before answering. These <strong>reasoning models</strong> generate a long chain of working steps, check them, and then write the final answer. They are slower and cost more, but they do better on math, code, and multi-step problems. Under the hood, the thinking is still next-token prediction.</p>
+
+<div style="background: #fff8e6; border-left: 6px solid #fdbd38; padding: 12px 16px; margin: 20px 0;">
+<p style="margin: 0 0 6px 0; font-weight: bold; color: #a30606;">Check yourself</p>
+<p style="margin: 0;">You paste a 40-page manual into a chatbot, ask 30 questions about it, and the chatbot starts ignoring a rule from your first message. Using the terms <em>token</em> and <em>context window</em>, explain what probably happened.</p>
+</div>
+
+<!-- ============ SECTION 4 ============ -->
+<h2 style="font-size: 24px; color: #a30606; margin: 36px 0 12px 0;">4. Why GenAI makes things up</h2>
+
+<p>An LLM is built to produce likely text, not true text. Usually those overlap. When they don't, you get a <strong>hallucination</strong>: output that sounds right and is false.</p>
+
+<p>Go back to the prediction table in Section 3. The model picks words that fit the pattern. If you ask for a source on a narrow topic, the pattern of a citation is easy: author names, a year, a title, a journal. The model can produce that pattern perfectly without any real article behind it. Nothing inside the model checks a library. It isn't lying. It doesn't know the difference between a real citation and a plausible one.</p>
+
+<p>This has real costs. In 2023, two New York lawyers filed a court brief that cited six cases. A chatbot had invented all six. A federal judge sanctioned the lawyers and fined them $5,000. They had asked the chatbot whether the cases were real, and it said yes. That's next-token prediction too: after "Are these cases real?", "Yes" is a likely next token.</p>
+
+<p>Hallucinations show up most often in a few situations:</p>
+<ul style="margin: 0 0 12px 20px; padding: 0;">
+<li style="margin-bottom: 6px;"><strong>Specific details:</strong> exact numbers, dates, quotes, citations, URLs, and names.</li>
+<li style="margin-bottom: 6px;"><strong>Narrow or local topics:</strong> your base's policies, a small company, a recent event. The model saw little or nothing about them in training.</li>
+<li style="margin-bottom: 6px;"><strong>Events after training ended:</strong> every model has a training cutoff date. It knows nothing after that unless the tool searches the web.</li>
+<li style="margin-bottom: 6px;"><strong>Leading questions:</strong> "Why is X true?" pushes the model to explain X even when X is false.</li>
+</ul>
+
+<p>Companies reduce hallucinations in two main ways. One is <strong>grounding</strong>: the tool searches the web or your uploaded files first, then answers from what it found. You see this when a chatbot shows source links. The second is better training, including teaching models to say "I don't know." Both help. Neither eliminates the problem. Grounded tools can still misread their sources or cite a page that doesn't say what they claim.</p>
+
+<p>That leads to the rule for this course and for your work afterward. <strong>GenAI produces drafts. You are responsible for what you publish.</strong> Check every fact, number, quote, and source that matters before you use it. Your Prompt Log will ask you to record what you checked and what you fixed.</p>
+
+<div style="background: #fff8e6; border-left: 6px solid #fdbd38; padding: 12px 16px; margin: 20px 0;">
+<p style="margin: 0 0 6px 0; font-weight: bold; color: #a30606;">Check yourself</p>
+<p style="margin: 0;">A chatbot tells you a statistic and gives a source link. List two different ways the answer could still be wrong.</p>
+</div>
+
+<!-- ============ SECTION 5 ============ -->
+<h2 style="font-size: 24px; color: #a30606; margin: 36px 0 12px 0;">5. The model landscape: proprietary and open-weight</h2>
+
+<p>New LLMs come out every few months, and version numbers go stale fast. This Guide names model families, not versions. The bigger divide is how you get access to a model.</p>
+
+<h3 style="font-size: 19px; color: #202122; margin: 24px 0 8px 0;">Proprietary models</h3>
+<p>A <strong>proprietary</strong> (or closed) model stays on the company's servers. You reach it through an app or a paid connection called an API. You can't download it, inspect it, or change how it was trained. The best-known families:</p>
+<ul style="margin: 0 0 12px 20px; padding: 0;">
+<li style="margin-bottom: 4px;"><strong>GPT</strong> from OpenAI, used in ChatGPT and Microsoft Copilot</li>
+<li style="margin-bottom: 4px;"><strong>Claude</strong> from Anthropic</li>
+<li style="margin-bottom: 4px;"><strong>Gemini</strong> from Google, also built into Google Search, Gmail, and Android</li>
+<li style="margin-bottom: 4px;"><strong>Grok</strong> from xAI, built into X</li>
+</ul>
+<p>These companies generally lead on the hardest tasks. You get a polished product with no setup. You also send your data to someone else's computer, and you live with their rules, prices, and changes.</p>
+
+<h3 style="font-size: 19px; color: #202122; margin: 24px 0 8px 0;">Open-weight models</h3>
+<p>An <strong>open-weight</strong> model is one whose trained parameters (the "weights") anyone can download. You can run it on your own computer or your company's servers, with no internet connection. You can also fine-tune it, meaning train it further on your own data. Major families include:</p>
+<ul style="margin: 0 0 12px 20px; padding: 0;">
+<li style="margin-bottom: 4px;"><strong>Llama</strong> from Meta</li>
+<li style="margin-bottom: 4px;"><strong>Gemma</strong> from Google</li>
+<li style="margin-bottom: 4px;"><strong>Qwen</strong> from Alibaba</li>
+<li style="margin-bottom: 4px;"><strong>DeepSeek</strong> from the Chinese company of the same name</li>
+<li style="margin-bottom: 4px;"><strong>Mistral</strong> from the French company of the same name</li>
+<li style="margin-bottom: 4px;"><strong>gpt-oss</strong> from OpenAI, its open-weight line</li>
+</ul>
+<p>Open-weight models have closed most of the gap with proprietary ones. On many everyday tasks they now perform at a similar level, and they cost far less to run at scale. Proprietary models still tend to lead on the most difficult reasoning and agent tasks.</p>
+
+<p>"Open-weight" is not the same as "open source." You get the finished model, but usually not the training data or the full recipe. Licenses vary. Some allow any use. Others restrict large companies or certain uses. Read the license before you build on one.</p>
+
+<h3 style="font-size: 19px; color: #202122; margin: 24px 0 8px 0;">Why the difference matters to you</h3>
+<table style="border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0;">
+<tr>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left; width: 22%;">Question</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left;">Proprietary</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left;">Open-weight</th>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">Where does my data go?</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">To the company's servers</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Can stay on your own machine</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">What does it cost?</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Free tier or subscription; businesses pay per token</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Free to download; you pay for the hardware</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">Can I customize it?</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Only through prompts and settings the company allows</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Yes, including fine-tuning on your own data</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">Who controls the safety rules?</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">The company</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Whoever runs it. Safety rules can be removed.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">Setup effort</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">None</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Some to a lot</td>
+</tr>
+</table>
+
+<p>That fourth row cuts both ways. Open weights let a hospital keep patient data off outside servers. They also let a bad actor strip out the safety training. Both facts are true at once, and policymakers are still arguing about what to do with them.</p>
+
+<div style="background: #fff8e6; border-left: 6px solid #fdbd38; padding: 12px 16px; margin: 20px 0;">
+<p style="margin: 0 0 6px 0; font-weight: bold; color: #a30606;">Check yourself</p>
+<p style="margin: 0;">A small medical clinic wants a chatbot that answers questions using its patient records. Would you point it toward a proprietary or an open-weight model? Give one reason for your choice and one risk of it.</p>
+</div>
+
+<!-- ============ SECTION 6 ============ -->
+<h2 style="font-size: 24px; color: #a30606; margin: 36px 0 12px 0;">6. GenAI at work, and what can go wrong</h2>
+
+<h3 style="font-size: 19px; color: #202122; margin: 24px 0 8px 0;">Wide use, uneven payoff</h3>
+<p>Almost every large organization now uses AI somewhere. McKinsey's 2025 global survey found that 88% of respondents' organizations used AI in at least one business function, up from 72% the year before. Most of that growth came from GenAI.</p>
+
+<p>The payoff is less clear than the adoption. In McKinsey's 2026 survey, 80% of respondents said AI had improved their own productivity. Only 37% could point to any effect on their company's profits. Using GenAI is easy. Getting measurable value from it takes redesigned work, trained people, and checked output.</p>
+
+<p>Here is where businesses use GenAI most:</p>
+<table style="border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0;">
+<tr>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left; width: 26%;">Area</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left;">Example</th>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">Customer service</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">A chatbot answers routine questions at 2 a.m. and passes hard cases to a person with a summary already written.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">Marketing</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">A team drafts 20 versions of an ad, tests them, and keeps the two that perform best.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">Software</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Coding assistants write, explain, and test code. Some now work through whole tasks on their own.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">Knowledge work</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Staff ask questions of company manuals and policies instead of searching through folders.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">Analytics</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">A manager asks, "Which product lines dropped last quarter?" in plain English and gets a chart.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">Training</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">A trainer turns a 60-page procedure into a short lesson, a quiz, and a narrated video.</td>
+</tr>
+</table>
+
+<p>The newest shift is toward <strong>AI agents</strong>. An agent doesn't just answer. It takes steps: it searches, fills in forms, sends messages, and writes and runs code. Agents multiply both the benefit and the risk, because a mistake becomes an action, not just a sentence.</p>
+
+<h3 style="font-size: 19px; color: #202122; margin: 24px 0 8px 0;">The tools you will use in this course</h3>
+<p>Your capstone requires text, images, and audio. Here are common tools for each. Most have a free tier, but limits change often.</p>
+<table style="border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0;">
+<tr>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left; width: 18%;">Content</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left; width: 22%;">Main engine</th>
+<th style="background: #fdbd38; border: 1px solid #d3d9e3; padding: 8px 10px; text-align: left;">Example tools</th>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">Text</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Transformer</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">ChatGPT, Claude, Gemini, Microsoft Copilot</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">Images</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Diffusion and transformer</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Adobe Firefly, Canva, Midjourney, image features in ChatGPT and Gemini</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">Audio</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Transformer and diffusion</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">ElevenLabs (voice), Suno (music), NotebookLM (podcast-style audio)</td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px; font-weight: bold;">Video (optional)</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Diffusion</td>
+<td style="border: 1px solid #d3d9e3; padding: 8px 10px;">Google Veo, OpenAI Sora, Runway</td>
+</tr>
+</table>
+
+<h3 style="font-size: 19px; color: #202122; margin: 24px 0 8px 0;">What can go wrong</h3>
+<p>You've already met hallucination. Five other risks come up again and again.</p>
+<ul style="margin: 0 0 12px 20px; padding: 0;">
+<li style="margin-bottom: 8px;"><strong>Bias.</strong> Models learn from human writing, including its stereotypes. Ask an image tool for "a nurse" and "a pilot" and compare who shows up. Biased output in hiring, lending, or medicine harms real people.</li>
+<li style="margin-bottom: 8px;"><strong>Privacy and security.</strong> What you paste into a public tool may be stored and reviewed, and it can be used to train future models. Never enter personal information, health records, or anything about military units, operations, schedules, or locations. Operational security rules apply to chatbots exactly as they apply to social media.</li>
+<li style="margin-bottom: 8px;"><strong>Copyright and ownership.</strong> Models trained on copyrighted work face active lawsuits. In the United States, purely AI-generated content generally can't be copyrighted. Your own creative choices and edits can be.</li>
+<li style="margin-bottom: 8px;"><strong>Deepfakes and fraud.</strong> A few seconds of someone's voice is enough to clone it. Scammers now call families using cloned voices of relatives asking for money. Agree on a family code word.</li>
+<li style="margin-bottom: 8px;"><strong>Overreliance.</strong> If GenAI does all your writing, you stop practicing writing. Use it to go further, not to skip the thinking.</li>
+</ul>
+
+<p>One last correction. You may read that GenAI produces content "indistinguishable from human-generated content." Sometimes it does. Often it doesn't: generic phrasing, made-up details, six-fingered hands, voices with no breath. More important, "looks human" is the wrong test. The test is whether the content is accurate, fair, and fit for its audience. Making it so is your job, and it's what this course teaches.</p>
+
+<div style="background: #fff8e6; border-left: 6px solid #fdbd38; padding: 12px 16px; margin: 20px 0;">
+<p style="margin: 0 0 6px 0; font-weight: bold; color: #a30606;">Check yourself</p>
+<p style="margin: 0;">Of the five risks above, which could cause the biggest problem in your capstone project? How could it show up in your work, and what is one step you will take to avoid it?</p>
+</div>
+
+<!-- ============ KEY TERMS ============ -->
+<h2 style="font-size: 24px; color: #a30606; margin: 36px 0 12px 0;">Key terms</h2>
+<table style="border-collapse: collapse; width: 100%; font-size: 15px;">
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold; width: 28%;">Attention</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">How a transformer weighs which parts of the text matter to each other</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold;">Context window</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">The most text, in tokens, a model can consider at once</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold;">Diffusion model</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">Generates images or video by removing noise step by step</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold;">Discriminative model</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">Sorts or labels data; learns the boundary between categories</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold;">Embedding</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">A list of numbers representing a token's meaning</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold;">GAN</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">Generative adversarial network; a generator and a discriminator train against each other</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold;">Generative model</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">Learns the patterns of data and creates new examples</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold;">Grounding</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">Having a model answer from retrieved sources, such as web results or uploaded files</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold;">Hallucination</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">Output that sounds plausible but is false</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold;">Large language model (LLM)</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">A transformer trained on massive text to predict the next token</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold;">Multimodal</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">Works with more than one kind of content, such as text, images, and audio</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold;">Open-weight model</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">A model whose trained parameters anyone can download and run</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold;">Parameters (weights)</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">The billions of internal numbers a model adjusts during training</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold;">Pretraining</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">The first training stage: predicting the next token across huge amounts of text</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold;">Proprietary model</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">A model kept on the company's servers and reached through an app or API</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold;">RLHF</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">Reinforcement learning from human feedback; training on human rankings of answers</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold;">Temperature</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">A setting that controls how random the next-token pick is</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold;">Token</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">A chunk of text, about three-quarters of an English word on average</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold;">Transformer</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">The neural network design behind LLMs, built on attention</td></tr>
+<tr><td style="border: 1px solid #d3d9e3; padding: 6px 10px; font-weight: bold;">VAE</td><td style="border: 1px solid #d3d9e3; padding: 6px 10px;">Variational autoencoder; compresses data, then rebuilds new examples from the compressed form</td></tr>
+</table>
+
+<!-- ============ REFERENCES ============ -->
+<h2 style="font-size: 24px; color: #a30606; margin: 36px 0 12px 0;">References</h2>
+<div style="font-size: 15px;">
+<p style="margin: 0 0 10px 0; padding-left: 28px; text-indent: -28px;">Amaratunga, T. (2023). <em>Understanding large language models</em>. Apress.</p>
+<p style="margin: 0 0 10px 0; padding-left: 28px; text-indent: -28px;">Cronin, I. (2024). <em>Understanding generative AI business applications</em>. Apress.</p>
+<p style="margin: 0 0 10px 0; padding-left: 28px; text-indent: -28px;">Goodfellow, I., Pouget-Abadie, J., Mirza, M., Xu, B., Warde-Farley, D., Ozair, S., Courville, A., &amp; Bengio, Y. (2014). Generative adversarial nets. <em>Advances in Neural Information Processing Systems, 27</em>.</p>
+<p style="margin: 0 0 10px 0; padding-left: 28px; text-indent: -28px;">Ho, J., Jain, A., &amp; Abbeel, P. (2020). Denoising diffusion probabilistic models. <em>Advances in Neural Information Processing Systems, 33</em>.</p>
+<p style="margin: 0 0 10px 0; padding-left: 28px; text-indent: -28px;">Kingma, D. P., &amp; Welling, M. (2013). <em>Auto-encoding variational Bayes</em>. arXiv. https://arxiv.org/abs/1312.6114</p>
+<p style="margin: 0 0 10px 0; padding-left: 28px; text-indent: -28px;"><em>Mata v. Avianca, Inc.</em>, No. 22-cv-1461 (PKC) (S.D.N.Y. June 22, 2023).</p>
+<p style="margin: 0 0 10px 0; padding-left: 28px; text-indent: -28px;">McKinsey &amp; Company. (2025). <em>The state of AI in 2025: Agents, innovation, and transformation</em>. https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025</p>
+<p style="margin: 0 0 10px 0; padding-left: 28px; text-indent: -28px;">McKinsey &amp; Company. (2026). <em>The state of AI in 2026: On the road to ROI</em>. https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai</p>
+<p style="margin: 0 0 10px 0; padding-left: 28px; text-indent: -28px;">Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C., Mishkin, P., Zhang, C., Agarwal, S., Slama, K., Ray, A., Schulman, J., Hilton, J., Kelton, F., Miller, L., Simens, M., Askell, A., Welinder, P., Christiano, P., Leike, J., &amp; Lowe, R. (2022). Training language models to follow instructions with human feedback. <em>Advances in Neural Information Processing Systems, 35</em>.</p>
+<p style="margin: 0 0 10px 0; padding-left: 28px; text-indent: -28px;">Solanki, S. R., &amp; Khublani, D. K. (2024). <em>Generative artificial intelligence: Exploring the power and potential of generative AI</em>. Apress.</p>
+<p style="margin: 0 0 10px 0; padding-left: 28px; text-indent: -28px;">Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, &#321;., &amp; Polosukhin, I. (2017). Attention is all you need. <em>Advances in Neural Information Processing Systems, 30</em>.</p>
+</div>
+
+</body>
+</html>

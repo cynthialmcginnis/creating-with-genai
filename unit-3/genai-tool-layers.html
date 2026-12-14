@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside a GenAI Tool</title>
+<style>
+  :root { --red:#a30606; --yellow:#fdbd38; --ink:#212529; --muted:#6e7376; --line:#d3d9e3; --soft:#f2f4f7; --note:#fff3c4; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; color: var(--ink); margin: 0; background: #fff; line-height: 1.55; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { color: var(--red); font-size: 30px; margin: 0 0 4px; border-bottom: 4px solid var(--yellow); padding-bottom: 8px; }
+  .sub { color: var(--muted); margin: 0 0 18px; font-size: 16px; }
+  .prompts { background: var(--soft); border: 1px solid var(--line); padding: 12px 14px; margin-bottom: 18px; }
+  .prompts p { margin: 0 0 8px; font-weight: bold; }
+  .prompts button { font: inherit; font-size: 14px; border: 1px solid var(--line); background: #fff; padding: 7px 12px; margin: 0 6px 6px 0; cursor: pointer; border-radius: 4px; text-align: left; }
+  .prompts button .kind { font-weight: bold; color: var(--red); margin-right: 4px; }
+  .prompts button:hover { border-color: var(--red); }
+  .prompts button.active { background: var(--red); color: #fff; border-color: var(--red); }
+  .prompts button.active .kind { color: var(--yellow); }
+  .grid { display: grid; grid-template-columns: minmax(320px, 680px) 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+  svg { width: 100%; height: auto; display: block; }
+  .band, .box { cursor: pointer; transition: opacity .25s; }
+  .band path { stroke: #fff; stroke-width: 1.5; }
+  .box rect.body { stroke: #b9c2cf; stroke-width: 1.5; }
+  .band:hover path, .band:focus path, .box:hover rect.body, .box:focus rect.body { filter: brightness(0.93); }
+  .band:focus, .box:focus { outline: none; }
+  .band.selected path, .box.selected rect.body { stroke: var(--ink); stroke-width: 3; }
+  .band.current path, .box.current rect.body { stroke: var(--red); stroke-width: 4; }
+  .dim { opacity: 0.2; }
+  .wire { fill: none; stroke: #b9c2cf; stroke-width: 2; stroke-dasharray: 5 4; transition: opacity .25s; }
+  .wire.hot { stroke: var(--red); stroke-width: 3.5; stroke-dasharray: 8 5; animation: flow .8s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -26; } }
+  svg text { pointer-events: none; }
+  .panel { border: 1px solid var(--line); border-top: 6px solid var(--yellow); padding: 16px 18px; min-height: 300px; }
+  .panel h2 { color: var(--red); font-size: 22px; margin: 0 0 6px; }
+  .panel h3 { font-size: 16px; margin: 14px 0 4px; }
+  .panel p { margin: 0 0 8px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 4px; }
+  .example { background: var(--note); border-left: 5px solid var(--yellow); padding: 8px 12px; margin: 6px 0; }
+  .steps { margin-top: 16px; border: 1px solid var(--line); padding: 12px 16px; }
+  .steps h3 { margin: 0 0 6px; color: var(--red); font-size: 17px; }
+  .steps ol { margin: 0; padding-left: 24px; }
+  .steps li { margin-bottom: 6px; cursor: pointer; padding: 2px 4px; border-radius: 3px; }
+  .steps li:hover { background: var(--soft); }
+  .steps li.on { background: var(--note); }
+  .controls button { font: inherit; font-size: 14px; padding: 6px 12px; margin: 8px 6px 0 0; cursor: pointer; border: 1px solid var(--red); background: #fff; color: var(--red); border-radius: 4px; }
+  .controls button.primary { background: var(--red); color: #fff; }
+  .hint { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .takeaway { margin-top: 22px; background: var(--note); border-left: 6px solid var(--yellow); padding: 12px 16px; font-size: 17px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Inside a GenAI Tool</h1>
+  <p class="sub">The whole cylinder is the app. Read it from top to bottom: that is the order your prompt travels. The boxes on the right are the specialists the tool hands work off to. The answer returns up the left side to you. Click anything, or pick a prompt and follow its path.</p>
+
+  <div class="prompts" role="group" aria-label="Follow a prompt">
+    <p>Follow a prompt:</p>
+    <button data-prompt="text"><span class="kind">Text</span>"Write a thank-you note to my child's teacher."</button>
+    <button data-prompt="search"><span class="kind">Search</span>"What's the weather in Tokyo this weekend?"</button>
+    <button data-prompt="code"><span class="kind">Code</span>"Make a bar chart of my monthly budget." (spreadsheet attached)</button>
+    <button data-prompt="image"><span class="kind">Image</span>"Draw a golden retriever on a beach at sunset."</button>
+    <button data-prompt="voice"><span class="kind">Voice</span>(spoken) "Tell me a bedtime story about a sleepy dragon."</button>
+    <button data-prompt="apps"><span class="kind">Connected app</span>"Do I have any emails from my landlord this week?"</button>
+    <button data-prompt="none">Show everything</button>
+  </div>
+
+  <div class="grid">
+    <div><svg id="cyl" viewBox="0 0 780 720" role="img" aria-label="A cylinder of nine layers that make up a GenAI tool, connected to specialist models and tools"></svg></div>
+    <div>
+      <div class="panel" id="panel" aria-live="polite"></div>
+      <div class="steps" id="steps" hidden>
+        <h3 id="stepsTitle"></h3>
+        <ol id="stepList"></ol>
+        <div class="controls">
+          <button class="primary" id="play">&#9654; Play the path</button>
+          <button id="stop">Stop</button>
+        </div>
+        <p class="hint">Click a step to jump to it. Gray parts are not used for this prompt. A red moving line shows a handoff.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="takeaway"><strong>The point:</strong> a GenAI tool is a team, not a single model. The core model plans and writes. Specialists search, run code, draw, listen, and speak. The wrapper decides who gets the job and checks what comes back. That is why two tools can give you different answers to the same prompt.</div>
+</div>
+
+<script>
+const LAYERS = [
+  { id:"app", name:"Chat Window", color:"#fdbd38", text:"#212529", tag:"The only part you see",
+    does:"The screen you work in: the text box, the upload button, the microphone, and the speaker. It collects your message, files, or voice, sends them into the rest of the app, and shows or plays the answer when it comes back.",
+    example:"The same model can sit behind several chat windows. Gemini answers you in the Gemini app, inside Gmail, and in Google Search.",
+    why:"This is the only layer you ever see. The whole cylinder is the app, and everything below this layer is hidden from you." },
+  { id:"output", name:"Output Check & Watermark", color:"#f4b89c", text:"#212529", tag:"Last stop before you see it",
+    does:"Before the answer reaches you, classifiers scan it for unsafe content or private information. Images, audio, and video may get an invisible watermark that marks them as AI-made. Google, for example, stamps its images with SynthID.",
+    example:"An image starts to appear, then is replaced with a message that it can't be shown. The output check caught it after it was made.",
+    why:"Watermarks are one way people can later detect AI-generated content. They are not foolproof, and not every tool uses them." },
+  { id:"memory", name:"Memory & Chat History", color:"#cfe2f3", text:"#212529", tag:"What the tool adds about you",
+    does:"Each time you send a message, the tool feeds the earlier conversation back in, plus uploaded files and any facts saved in a memory feature. The model itself remembers nothing between turns.",
+    example:"You told the tool last week that you're vegetarian. Today it suggests a meatless recipe without being asked.",
+    why:"All of this uses space in the context window. In a long chat the oldest messages fall out, which is why the tool can 'forget' your first instructions. Also ask yourself what the tool is saving about you." },
+  { id:"system", name:"System Prompt", color:"#a9cbe8", text:"#212529", tag:"Hidden instructions",
+    does:"The company writes instructions that go in front of every message you send. They set the tool's personality, its rules, today's date, and which specialists it may call and how.",
+    example:"A system prompt might say: \"You are a friendly assistant. Today's date is... Keep answers short. Use web search for current events.\"",
+    why:"Two tools built on the same model behave differently partly because their system prompts differ. Every company that builds a chatbot on someone else's model writes its own." },
+  { id:"insafe", name:"Input Safety Filter", color:"#f9d5c4", text:"#212529", tag:"Checking your request",
+    does:"A classifier reads your request before the model answers and decides whether to allow, flag, or block it. This is a discriminative model from Unit 1 guarding a generative one.",
+    example:"You ask for something the company prohibits, and the tool refuses before writing a single word.",
+    why:"Filters make mistakes in both directions. Sometimes they block a harmless request, and sometimes a harmful one slips past." },
+  { id:"router", name:"Router", color:"#ddd3ee", text:"#212529", tag:"Handing off to a specialist model",
+    does:"A tool usually has several models behind it. The router decides which one gets your request: a fast general model, a reasoning model, a coding model, an image or video model, or a voice model. The red lines to the top group on the right are these handoffs.",
+    example:"The Gemini app offers Fast, Thinking, and Pro modes. Some apps pick for you and show a note like \"thinking longer for a better answer.\"",
+    why:"The same app can give you a quick, shallow answer one day and a careful one the next, depending on which model got the job." },
+  { id:"tools", name:"Tools", color:"#cfe8d5", text:"#212529", tag:"Handing off to a service",
+    does:"The model can ask the tool to do things a language model can't do alone: search the web, run code, read a file, or open your email or calendar. The red lines to the bottom group on the right are these handoffs. The results come back into the context, and the model uses them to write its answer.",
+    example:"You upload a spreadsheet and ask for a chart. The model writes code, the code sandbox runs it, and the chart was calculated by code, not guessed by the model.",
+    why:"Results from a tool make answers more reliable, but the model can still misread them. Check that a source says what the answer claims." },
+  { id:"tokenizer", name:"Tokenizer", color:"#f3e3a8", text:"#212529", tag:"Step 2: words become numbers",
+    does:"Right after you press Enter, your words are split into tokens. Everything added later (the system prompt, chat history, and any search or file results) is tokenized too. Each token gets an ID number, and the model turns each one into an embedding. On the way out, it runs in reverse: the tokens the model predicts are turned back into words you can read.",
+    example:"\"Unbelievable!\" might become four tokens: \"Un,\" \"believ,\" \"able,\" and \"!\" In English, one token averages about three-quarters of a word.",
+    why:"Tokens are how GenAI is measured. The context window limit and the price a company pays are both counted in tokens. Tokens also explain odd mistakes, like miscounting the letters in \"strawberry\": the model never saw the letters, only the tokens. Multimodal models cut images and audio into small pieces that work the same way." },
+  { id:"model", name:"The Core Model", color:"#a30606", text:"#ffffff", tag:"The model at the center",
+    does:"The large language model from Unit 1: a transformer that turns text into tokens, uses attention to work out what relates to what, and predicts the next token, over and over. It reads your request, plans, decides which tools to call, and writes the answer.",
+    example:"GPT, Claude, Gemini, Llama, and Qwen are model families. ChatGPT and the Gemini app are tools built around them.",
+    why:"The core model is the coordinator. It plans and writes, but it does not search, run code, draw, or speak by itself. It hands those jobs to the specialists." }
+];
+
+const BOXES = [
+  { id:"reason", group:"models", name:"Reasoning model", icon:"\u{1F9E0}",
+    does:"A model that works through a long chain of steps before it answers. It is slower and costs more, but it does better at math, planning, and multi-step problems.",
+    example:"You ask for a 7-day meal plan under $80 with no dairy. A reasoning model checks the budget and the rules before it answers.",
+    why:"Harder questions get better answers from reasoning models. Some apps let you pick one, and others pick for you." },
+  { id:"coder", group:"models", name:"Coding model", icon:"\u{1F4BB}",
+    does:"A model trained heavily on code. It writes, explains, and fixes programs. Some coding models work as agents: they write code, run it, read the errors, and try again.",
+    example:"You ask for a program that splits a restaurant bill. The router sends the job to a model tuned for code.",
+    why:"Code from a GenAI tool can look right and still contain bugs. Running and testing it is the only real check." },
+  { id:"imgmodel", group:"models", name:"Image & video model", icon:"\u{1F3A8}",
+    does:"A separate model that draws pictures or makes video, usually a diffusion model. In tools that hand off, the language model first rewrites your short request as a long, detailed prompt for this model. Newer tools, like the Gemini app, use one multimodal model that both understands your words and makes the image.",
+    example:"\"Dog on a beach\" becomes a 60-word prompt describing the breed, the light, the camera angle, and the style before the image model ever sees it.",
+    why:"The prompt that reaches the image model may not be your prompt. If the picture misses, the rewrite may be the reason." },
+  { id:"voice", group:"models", from:"app", name:"Voice model", icon:"\u{1F399}️",
+    does:"Two jobs. Speech-to-text turns your voice into text on the way in. Text-to-speech turns the answer into a spoken voice on the way out. Newer native audio models skip the conversion and listen and speak directly, which lets them hear tone and respond faster.",
+    example:"You ask your phone's assistant a question out loud and it answers out loud. Your words were converted to text, answered, and converted back to speech.",
+    why:"Mishearing happens at this step. If you said \"Kyoto\" and it heard \"Tokyo,\" the core model never had a chance to get it right." },
+  { id:"search", group:"tools", name:"Web search", icon:"\u{1F50E}",
+    does:"A search engine fetches current web pages. The tool adds the relevant text to the context, and the model writes its answer from it, often with source links.",
+    example:"Weather, sports scores, prices, and news all need search, because the model's training stopped at a cutoff date.",
+    why:"This is grounding from Unit 1. It reduces made-up answers but does not eliminate them. Open the sources." },
+  { id:"sandbox", group:"tools", name:"Code sandbox", icon:"\u{1F9EA}",
+    does:"A safe, walled-off computer that runs the code the model writes and sends back the results: numbers, tables, charts, or error messages.",
+    example:"Your budget totals and your bar chart come from running code on your actual numbers.",
+    why:"Math done by running code is far more reliable than math the model predicts token by token." },
+  { id:"files", group:"tools", from:"app", name:"File reader", icon:"\u{1F4C4}",
+    does:"Pulls the text and numbers out of what you upload: PDFs, spreadsheets, slides, and photos of documents. Reading text from a photo or scan is called OCR (optical character recognition).",
+    example:"You upload a photo of a receipt, and the file reader extracts the store name, items, and total.",
+    why:"Bad scans, tables, and handwriting cause reading errors. The model then reasons from the wrong text without knowing it." },
+  { id:"apps", group:"tools", name:"Connected apps", icon:"\u{1F517}",
+    does:"Connections you approve to your email, calendar, cloud files, or other services. The tool can read from them, and some can act in them, such as drafting an email or adding an event.",
+    example:"\"Find the email from my landlord and add the inspection date to my calendar.\"",
+    why:"You are giving a company's tool access to your private data. Connect only what you need, and never connect work or government accounts without permission." }
+];
+
+const PROMPTS = {
+  text: { title:"Text: \"Write a thank-you note to my child's teacher.\"", steps:[
+    ["app","You type your request and press Enter."],
+    ["tokenizer","Your words are split into tokens and turned into numbers."],
+    ["system","The company's hidden instructions are added in front of your message."],
+    ["memory","Earlier messages in this chat and any saved memory, such as your child's name, are added."],
+    ["insafe","The safety filter checks the request. It passes."],
+    ["router","A simple writing task. No handoff: the fast general model keeps the job."],
+    ["model","The core model predicts the note one token at a time."],
+    ["output","The output check scans the note. It passes."],
+    ["app","The tokens are turned back into words, and the note streams onto your screen."] ] },
+  search: { title:"Search: \"What's the weather in Tokyo this weekend?\"", steps:[
+    ["app","You type your question."],
+    ["tokenizer","Your words are split into tokens."],
+    ["system","Hidden instructions are added, including today's date."],
+    ["memory","Chat history and memory are added. Your location may be added too."],
+    ["insafe","The safety filter checks the request. It passes."],
+    ["router","The router keeps the fast general model."],
+    ["model","The core model recognizes it can't know this weekend's weather from training, so it asks for a web search."],
+    ["tools","Handoff: the tool sends the search request out."],
+    ["search","Web search fetches current forecasts. The results are tokenized and added to the context."],
+    ["model","The core model writes its answer from the search results, with source links."],
+    ["output","The output check scans the answer."],
+    ["app","The answer appears with its sources."] ] },
+  code: { title:"Code: \"Make a bar chart of my monthly budget.\"", steps:[
+    ["app","You upload a spreadsheet and type your request."],
+    ["files","Handoff: the file reader pulls the numbers out of your spreadsheet."],
+    ["tokenizer","Your request and the extracted numbers are split into tokens."],
+    ["system","Hidden instructions are added, including how to use the code sandbox."],
+    ["memory","Chat history and memory are added."],
+    ["insafe","The safety filter checks the request. It passes."],
+    ["router","The router recognizes a data and code task."],
+    ["coder","Handoff: the router sends the job to a coding model."],
+    ["model","The coding model now sits at the core. It writes a short program to total your numbers and draw a chart."],
+    ["tools","Handoff: the tool sends the program out to run."],
+    ["sandbox","The code sandbox runs the program. The totals and the chart come from running code, not prediction."],
+    ["model","The model reads the result and writes a short explanation."],
+    ["output","The output check scans the response."],
+    ["app","You see the chart and the explanation."] ] },
+  image: { title:"Image: \"Draw a golden retriever on a beach at sunset.\"", steps:[
+    ["app","You type your request."],
+    ["tokenizer","Your words are split into tokens."],
+    ["system","Hidden instructions are added, including image rules."],
+    ["memory","Chat history is added, so a follow-up like \"now add sunglasses\" can work."],
+    ["insafe","The safety filter checks for things like real people or violent content. It passes."],
+    ["router","The router recognizes an image request."],
+    ["model","In tools that hand off, the core model rewrites your short request as a long, detailed image prompt."],
+    ["imgmodel","Handoff: the image model draws the picture from that detailed prompt. In the Gemini app, one multimodal model does this step and the one before."],
+    ["output","The image is checked, and a watermark may be added."],
+    ["app","The picture appears on your screen."] ] },
+  voice: { title:"Voice: (spoken) \"Tell me a bedtime story about a sleepy dragon.\"", steps:[
+    ["app","You tap the microphone and speak."],
+    ["voice","Handoff: speech-to-text turns your voice into written words."],
+    ["tokenizer","The written words are split into tokens."],
+    ["system","Hidden instructions are added, including how to talk in voice mode."],
+    ["memory","Chat history and memory are added."],
+    ["insafe","The safety filter checks the request. It passes."],
+    ["router","A simple creative task. The fast general model keeps the job."],
+    ["model","The core model writes the story one token at a time."],
+    ["output","The output check scans the story."],
+    ["voice","Handoff: text-to-speech turns the story into a spoken voice. Native audio models handle both voice steps without converting to text."],
+    ["app","The chat window plays the story out loud."] ] },
+  apps: { title:"Connected app: \"Do I have any emails from my landlord this week?\"", steps:[
+    ["app","You type your question. Earlier, you approved a connection to your email."],
+    ["tokenizer","Your words are split into tokens."],
+    ["system","Hidden instructions are added, including which connected apps you allowed."],
+    ["memory","Chat history and memory are added. Memory may hold your landlord's name."],
+    ["insafe","The safety filter checks the request. It passes."],
+    ["router","The router keeps the general model."],
+    ["model","The core model decides it needs to search your inbox."],
+    ["tools","Handoff: the tool sends the request to your email connection."],
+    ["apps","The connected app searches your inbox. The matching emails are tokenized and added to the context."],
+    ["model","The core model reads the emails and writes a short summary."],
+    ["output","The output check scans the summary, including for private information."],
+    ["app","You see the summary on your screen."] ] }
+};
+
+const ORDER = ["app","tokenizer","system","memory","insafe","router","model","tools","output"];
+LAYERS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+// ---------- drawing ----------
+const svg = document.getElementById("cyl"), NS = "http://www.w3.org/2000/svg";
+const cx = 230, rx = 160, ry = 24, topY = 96, h = 60, x0 = cx - rx, x1 = cx + rx;
+const parts = {};   // id -> {g, badge, bt}
+const wires = {};   // box id -> path
+function el(n, a, p) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+function txt(x, y, s, a, p) { const t = el("text", Object.assign({ x, y }, a), p); t.textContent = s; return t; }
+
+el("defs", {}, svg).innerHTML = '<marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6e7376"/></marker>';
+// prompt in at top, answer returns up the left side
+el("line", { x1: 210, y1: 14, x2: 210, y2: 62, stroke: "#6e7376", "stroke-width": 2.5, "marker-end": "url(#ah)" }, svg);
+txt(220, 34, "prompt in", { "font-size": 13, "font-weight": "bold", fill: "#6e7376" }, svg);
+const centerY = i => topY + i * h + ry + h / 2;
+const wireLayer = el("g", {}, svg);
+
+LAYERS.forEach((L, i) => {
+  const yt = topY + i * h, yb = yt + h;
+  const g = el("g", { class: "band", tabindex: 0, role: "button", "aria-label": L.name }, svg);
+  el("path", { d: `M ${x0} ${yt} A ${rx} ${ry} 0 0 0 ${x1} ${yt} L ${x1} ${yb} A ${rx} ${ry} 0 0 1 ${x0} ${yb} Z`, fill: L.color }, g);
+  const ty = centerY(i) + 5;
+  txt(cx + 10, ty, L.name, { "text-anchor": "middle", "font-size": 16, "font-weight": "bold", fill: L.text }, g);
+  const badge = el("g", { visibility: "hidden" }, g);
+  el("rect", { x: x0 + 6, y: ty - 16, width: 52, height: 22, rx: 11, fill: "#fff", stroke: "#a30606", "stroke-width": 1.5 }, badge);
+  const bt = txt(x0 + 32, ty, "", { "text-anchor": "middle", "font-size": 12, "font-weight": "bold", fill: "#a30606" }, badge);
+  parts[L.id] = { g, badge, bt, kind: "layer" };
+  bind(g, () => showItem(L.id));
+});
+const botY = topY + LAYERS.length * h + ry;
+el("path", { d: `M ${x0 + 40} ${botY + 6} V ${botY + 22} H 22 V ${topY + 4} H ${x0 - 6}`, fill: "none", stroke: "#6e7376", "stroke-width": 2.5, "marker-end": "url(#ah)" }, svg);
+txt(14, (topY + botY) / 2, "answer returns to you", { "font-size": 13, "font-weight": "bold", fill: "#6e7376", "text-anchor": "middle", transform: `rotate(-90 14 ${(topY + botY) / 2})` }, svg);
+el("ellipse", { cx, cy: topY, rx, ry, fill: "#fff6dc", stroke: "#fff", "stroke-width": 1.5 }, svg);
+txt(cx, topY + 5, "THE APP: everything in this cylinder", { "text-anchor": "middle", "font-size": 13, "font-weight": "bold", fill: "#a30606" }, svg);
+
+// specialist boxes
+const bx = 490, bw = 270, bh = 40, gap = 8;
+const groups = { models: { y: 130, from: "router", elbow: 430, label: "Specialist models" },
+                 tools:  { y: 450, from: "tools",  elbow: 455, label: "Services" } };
+for (const key in groups) {
+  const G = groups[key];
+  txt(bx, G.y - 10, G.label, { "font-size": 13, "font-weight": "bold", fill: "#a30606" }, svg);
+  const fromY = centerY(LAYERS.findIndex(l => l.id === G.from));
+  BOXES.filter(b => b.group === key).forEach((B, j) => {
+    const y = G.y + j * (bh + gap), my = y + bh / 2;
+    const fy = B.from ? centerY(LAYERS.findIndex(l => l.id === B.from)) : fromY;
+    const ex = B.from ? G.elbow - 14 : G.elbow;
+    wires[B.id] = el("path", { class: "wire", d: `M ${x1} ${fy} H ${ex} V ${my} H ${bx}` }, wireLayer);
+    const g = el("g", { class: "box", tabindex: 0, role: "button", "aria-label": B.name }, svg);
+    el("rect", { class: "body", x: bx, y, width: bw, height: bh, rx: 6, fill: key === "models" ? "#ece6f6" : "#e3f2e7" }, g);
+    txt(bx + 12, my + 6, B.icon, { "font-size": 17 }, g);
+    txt(bx + 42, my + 5, B.name, { "font-size": 15, "font-weight": "bold", fill: "#212529" }, g);
+    const badge = el("g", { visibility: "hidden" }, g);
+    el("rect", { x: bx + bw - 60, y: my - 11, width: 52, height: 22, rx: 11, fill: "#fff", stroke: "#a30606", "stroke-width": 1.5 }, badge);
+    const bt = txt(bx + bw - 34, my + 4, "", { "text-anchor": "middle", "font-size": 12, "font-weight": "bold", fill: "#a30606" }, badge);
+    parts[B.id] = { g, badge, bt, kind: "box" };
+    bind(g, () => showItem(B.id));
+  });
+}
+function bind(g, fn) { g.addEventListener("click", fn); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } }); }
+
+// ---------- panel ----------
+const panel = document.getElementById("panel");
+function lookup(id) { return LAYERS.find(x => x.id === id) || BOXES.find(x => x.id === id); }
+function showItem(id, stepNote) {
+  const it = lookup(id);
+  Object.values(parts).forEach(p => p.g.classList.remove("selected"));
+  parts[id].g.classList.add("selected");
+  const tag = it.tag || (it.group === "models" ? "Specialist model" : "Service the tool calls");
+  panel.innerHTML = `<span class="tag">${tag}</span><h2>${it.name}</h2>` +
+    (stepNote ? `<div class="example"><strong>In this prompt:</strong> ${stepNote}</div>` : "") +
+    `<h3>What it does</h3><p>${it.does}</p><h3>Example</h3><p>${it.example}</p><h3>Why it matters to you</h3><p>${it.why}</p>`;
+}
+function intro() {
+  panel.innerHTML = `<span class="tag">Start here</span><h2>The app is a model plus a wrapper plus specialists</h2>
+  <p>When you use ChatGPT, Gemini, or Claude, you are not talking to one model. You are using an app a company built around a core model. Everything in the cylinder is that app. You only see the Chat Window at the top.</p>
+  <p>Read the cylinder from <strong>top to bottom</strong>. You type in the chat window, your words become tokens, hidden instructions and memory are added, a safety filter checks the request, and the <strong>Router</strong> picks which model gets the job. The <strong>Core Model</strong> writes, and the <strong>Tools</strong> layer hands parts of the work to services like search or a code sandbox. The <strong>Output Check</strong> inspects the answer, and it returns <strong>up the left side</strong> to you.</p>
+  <p>Click any layer or box. Then pick a prompt above to follow its path.</p>`;
+}
+
+// ---------- paths ----------
+const stepsBox = document.getElementById("steps"), stepList = document.getElementById("stepList");
+let cur = null, timer = null;
+function setPrompt(key) {
+  stopPlay();
+  document.querySelectorAll(".prompts button").forEach(b => b.classList.toggle("active", b.dataset.prompt === key && key !== "none"));
+  Object.values(parts).forEach(p => { p.g.classList.remove("dim", "current", "selected"); p.badge.setAttribute("visibility", "hidden"); });
+  Object.values(wires).forEach(w => w.classList.remove("hot", "dim"));
+  if (key === "none") { cur = null; stepsBox.hidden = true; intro(); return; }
+  cur = PROMPTS[key];
+  const nums = {};
+  cur.steps.forEach(([id], i) => (nums[id] = nums[id] || []).push(i + 1));
+  for (const id in parts) {
+    if (nums[id]) { parts[id].bt.textContent = nums[id].join(", "); parts[id].badge.setAttribute("visibility", "visible"); }
+    else parts[id].g.classList.add("dim");
+  }
+  for (const id in wires) if (!nums[id]) wires[id].classList.add("dim");
+  document.getElementById("stepsTitle").textContent = cur.title;
+  stepList.innerHTML = "";
+  cur.steps.forEach(([id, note], i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<strong>${lookup(id).name}:</strong> ${note}`;
+    li.addEventListener("click", () => { stopPlay(); goStep(i); });
+    stepList.appendChild(li);
+  });
+  stepsBox.hidden = false;
+  goStep(0);
+}
+function goStep(i) {
+  const [id, note] = cur.steps[i];
+  Object.values(parts).forEach(p => p.g.classList.remove("current"));
+  Object.values(wires).forEach(w => w.classList.remove("hot"));
+  parts[id].g.classList.add("current");
+  if (wires[id]) wires[id].classList.add("hot");
+  [...stepList.children].forEach((li, j) => li.classList.toggle("on", j === i));
+  showItem(id, `Step ${i + 1}. ${note}`);
+}
+function play() { if (!cur) return; stopPlay(); let i = 0; goStep(0);
+  timer = setInterval(() => { i++; if (i >= cur.steps.length) return stopPlay(); goStep(i); }, 2600); }
+function stopPlay() { if (timer) clearInterval(timer); timer = null; }
+
+document.querySelectorAll(".prompts button").forEach(b => b.addEventListener("click", () => setPrompt(b.dataset.prompt)));
+document.getElementById("play").addEventListener("click", play);
+document.getElementById("stop").addEventListener("click", stopPlay);
+intro();
+</script>
+</body>
+</html>
