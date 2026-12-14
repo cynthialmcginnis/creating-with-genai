@@ -15,6 +15,8 @@ unit-0/                         Start Here (before the first class)
   guide.html                    AI Foundations Review, with clickable diagram
   introduction-discussion.html  Introduction discussion prompt
   ai-mind-map.html              Interactive mind map of AI (JavaScript)
+  unit-0-journal.docx           Unit 0 Journal (students download, complete, submit as PDF)
+  syllabus-scavenger-hunt.docx  Syllabus Scavenger Hunt (Word)
 unit-1/ ... unit-7/             One folder per unit
 ```
 
@@ -28,8 +30,9 @@ Every unit uses the same file names:
 | `guide.html` | The unit's readings, consolidated into one plain-language page |
 | `sprint.html` | In-class AI Lab Sprint |
 | `weekly-project.html` or `capstone-milestone.html` | That week's project step |
+| `unit-N-journal.docx` | The Unit Journal students download, complete, and submit as a PDF |
 
-Unit Journals, quizzes, and other Word or quiz files are kept outside this repository.
+Each unit folder also holds its Unit Journal (`unit-N-journal.docx`) and any other Word files students download.
 
 ## Using the pages in an LMS
 
