@@ -10,12 +10,11 @@ course/                         Course-wide pages
   graded-assignments.html       Grading categories, due dates, late policies
 capstone/
   capstone-project-outline.html Tracks, artifacts, weekly steps, rubric
-resources/
-  ai-mind-map.html              Interactive mind map of AI (JavaScript)
 unit-0/                         Start Here (before the first class)
   introduction.html             Unit introduction and How This Course Works
   guide.html                    AI Foundations Review, with clickable diagram
   introduction-discussion.html  Introduction discussion prompt
+  ai-mind-map.html              Interactive mind map of AI (JavaScript)
 unit-1/ ... unit-7/             One folder per unit
 ```
 
@@ -43,6 +42,8 @@ The mind map needs JavaScript. Link to its GitHub Pages address or upload the fi
 With GitHub Pages turned on (Settings > Pages > Deploy from branch > `main` / root), the course home page is at:
 
 https://cynthialmcginnis.github.io/creating-with-genai/
+
+The AI mind map is at https://cynthialmcginnis.github.io/creating-with-genai/unit-0/ai-mind-map.html
 
 ## Author
 
