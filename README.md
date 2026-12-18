@@ -26,6 +26,7 @@ unit-0/                         Start Here (before the first class)
   unit-0-journal.docx           Upload to LMS
   syllabus-scavenger-hunt.docx  Upload to LMS
   ai-mind-map.html              Interactive: link from LMS
+  ai-fundamentals-review-map.html  Interactive: link from LMS
 unit-1/ ... unit-7/             One folder per unit, same pattern
 ```
 
@@ -45,6 +46,7 @@ Turn on Pages once: Settings > Pages > Deploy from a branch > `main` / root.
 | Page | Link to put in the LMS |
 |---|---|
 | AI mind map (Unit 0) | https://cynthialmcginnis.github.io/creating-with-genai/unit-0/ai-mind-map.html |
+| AI Fundamentals in Review map (Unit 0) | https://cynthialmcginnis.github.io/creating-with-genai/unit-0/ai-fundamentals-review-map.html |
 | Inside a GenAI Tool (Unit 3) | https://cynthialmcginnis.github.io/creating-with-genai/unit-3/genai-tool-layers.html |
 
 Add a row here each time a unit adds an interactive page.

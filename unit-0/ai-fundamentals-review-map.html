@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Fundamentals in Review: AI Mind Map</title>
+</head>
+<body style="margin:0; font-family: 'Google Sans', Lato, 'Segoe UI', Arial, sans-serif; color:#1f1f1f; background:#ffffff;">
+<div style="max-width:1400px; margin:0 auto; padding:16px 20px;">
+  <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
+    <div style="width:34px;height:34px;border-radius:8px;background:#f3e8f4;display:flex;align-items:center;justify-content:center;color:#8a2c8f;font-weight:700;">&#9881;</div>
+    <h1 style="font-size:28px;font-weight:400;margin:0;">Artificial Intelligence Mind Map</h1>
+  </div>
+  <p style="margin:0 0 6px 0;color:#5f6368;">Unit 0 review of AI fundamentals. Click a topic to open it. Click again to close it. Click any box to read a short explanation below the map.</p>
+  <div style="display:flex; gap:8px; margin:8px 0 4px 0; flex-wrap:wrap;">
+    <button id="expandAll" style="border:1px solid #c4c7f5;background:#eef0ff;border-radius:16px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;">Expand all</button>
+    <button id="collapseAll" style="border:1px solid #c4c7f5;background:#eef0ff;border-radius:16px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;">Collapse all</button>
+  </div>
+  <div id="wrap" style="position:relative; overflow:auto; border:1px solid #eceff4; border-radius:12px; min-height:420px;">
+    <div id="stage" style="position:relative;">
+      <svg id="links" style="position:absolute;left:0;top:0;overflow:visible;"></svg>
+      <div id="nodes"></div>
+    </div>
+  </div>
+  <div id="detail" role="status" aria-live="polite" style="position:sticky; bottom:8px; box-shadow:0 2px 10px rgba(0,0,0,0.08); margin-top:12px; padding:14px 18px; border-left:6px solid #7b83eb; background:#f6f7ff; border-radius:8px; min-height:48px;">
+    <div id="dTitle" style="font-weight:700; margin-bottom:4px;">Artificial Intelligence Fundamentals in Review</div>
+    <div id="dText">Eight big topics from an introduction to AI. Generative AI, the focus of this course, grows out of the Natural Language Processing and Generative AI branch.</div>
+  </div>
+</div>
+
+<script>
+const DATA = {
+ t:"Artificial Intelligence Fundamentals in Review",
+ d:"Eight big topics from an introduction to AI. Generative AI, the focus of this course, grows out of the Natural Language Processing and Generative AI branch.",
+ c:[
+ {t:"Background, Introduction, and Definition of AI", d:"What AI is, where it came from, and how we sort its types.", c:[
+   {t:"Definition of AI", d:"Artificial intelligence is the field of building computer systems that do tasks that normally need human intelligence, such as recognizing speech, making decisions, or translating language."},
+   {t:"Turing Test (1950)", d:"Alan Turing proposed judging a machine as intelligent if a person could not reliably tell its written answers from a human's."},
+   {t:"Dartmouth Workshop (1956)", d:"The summer workshop where the term \"artificial intelligence\" was coined and AI became a field of research."},
+   {t:"AI winters", d:"Periods when AI failed to meet big promises and funding and interest dropped, most notably in the 1970s and late 1980s."},
+   {t:"Narrow, general, and super AI", d:"Narrow AI does one job well and is the only kind that exists today, including chatbots. General AI would match people across any task. Super AI would exceed people. The last two are theoretical."},
+   {t:"Types by functionality", d:"Reactive machines keep no memory. Limited memory AI uses recent data, like most AI today. Theory of mind and self-aware AI do not exist."}
+ ]},
+ {t:"Machine Learning and Deep Learning", d:"How computers learn patterns from data instead of following hand-written rules.", c:[
+   {t:"Supervised learning", d:"The model learns from labeled examples, such as emails marked spam or not spam. Used for classification (which category?) and regression (what number?)."},
+   {t:"Unsupervised learning", d:"The model finds structure in unlabeled data, such as grouping customers into clusters with similar habits."},
+   {t:"Training and testing data", d:"A model learns from training data and is checked on separate test data it has never seen. That shows whether it learned real patterns."},
+   {t:"Overfitting", d:"When a model memorizes its training data and does poorly on new data. Like studying only the practice test answers."},
+   {t:"Neural networks", d:"Layers of connected nodes, loosely inspired by the brain. Each connection has a weight that is adjusted during training."},
+   {t:"Deep learning", d:"Neural networks with many layers. Deep learning powers image recognition, speech recognition, and today's generative AI."}
+ ]},
+ {t:"Natural Language Processing and Generative AI", d:"How computers work with human language, and how that led to tools that create new content.", c:[
+   {t:"What NLP does", d:"Natural language processing lets computers read, interpret, and produce human language: translation, sentiment analysis, spam filters, and voice assistants."},
+   {t:"Tokens", d:"Text is broken into tokens, small pieces such as words or parts of words, and each token becomes a number the model can work with."},
+   {t:"Transformers and attention (2017)", d:"The transformer architecture uses attention to weigh how each word relates to every other word. It is the \"T\" in GPT."},
+   {t:"Large language models", d:"LLMs are trained on huge amounts of text to predict the next token. That one skill, at scale, produces fluent writing."},
+   {t:"Generative AI", d:"AI that creates new content: text, images, audio, video, and code. This is the focus of this course."},
+   {t:"Hallucinations", d:"GenAI can produce confident, fluent output that is false, because it predicts likely words rather than looking up true ones."}
+ ]},
+ {t:"Computer Vision and Reinforcement Learning", d:"How computers see, and how they learn by trial and error.", c:[
+   {t:"Computer vision", d:"Teaching computers to interpret images and video: image classification, object detection, and facial recognition."},
+   {t:"Convolutional neural networks", d:"CNNs scan an image in small patches to find edges, then shapes, then objects. They are the classic deep learning model for vision."},
+   {t:"Reinforcement learning", d:"An agent takes actions in an environment and learns from rewards and penalties, like training a dog with treats."},
+   {t:"Agent, environment, reward", d:"The three core parts of reinforcement learning: who acts, the world it acts in, and the signal that says whether an action was good."},
+   {t:"Examples", d:"Game-playing systems such as AlphaGo, robot control, and self-driving features combine vision and reinforcement learning."}
+ ]},
+ {t:"Recommender Systems", d:"How apps decide what to show you next.", c:[
+   {t:"Collaborative filtering", d:"Recommends what similar users liked: \"People who watched this also watched...\""},
+   {t:"Content-based filtering", d:"Recommends items similar to ones you already liked, based on their features, such as genre or ingredients."},
+   {t:"Hybrid systems", d:"Most real systems, such as Netflix, Amazon, and Spotify, combine both methods."},
+   {t:"Problems to watch", d:"The cold start problem (no data on new users or items) and filter bubbles (only seeing more of what you already like)."}
+ ]},
+ {t:"Robotics and Robotic Process Automation", d:"Machines that act in the physical world, and software that automates office tasks.", c:[
+   {t:"Robots: sense, plan, act", d:"A robot senses its surroundings, plans a response, and acts. AI improves the sensing and planning."},
+   {t:"Examples", d:"Factory arms, warehouse robots, drones, surgical robots, and autonomous vehicles."},
+   {t:"Robotic process automation (RPA)", d:"Software bots that repeat rule-based computer tasks, such as copying data between systems or processing invoices. No physical robot is involved."},
+   {t:"RPA versus AI", d:"RPA follows fixed rules. AI learns from data. Adding AI lets automation handle messy inputs like scanned forms or emails."}
+ ]},
+ {t:"Applications of AI", d:"Where AI is already at work.", c:[
+   {t:"Healthcare", d:"Reading medical images, predicting patient risk, and speeding up drug discovery."},
+   {t:"Finance", d:"Fraud detection, credit scoring, and automated trading."},
+   {t:"Transportation and logistics", d:"Route planning, predictive maintenance for vehicles and aircraft, and supply chain forecasting."},
+   {t:"Customer service", d:"Chatbots and virtual agents that answer common questions and route harder ones to people."},
+   {t:"Education", d:"Tutoring systems, practice tools, and feedback on writing. Including the GenAI tools you will use in this course."}
+ ]},
+ {t:"The Future of AI", d:"The questions society is still working out.", c:[
+   {t:"Bias and fairness", d:"AI learns from data, so biased data produces biased results, such as hiring or lending systems that favor one group."},
+   {t:"Privacy and security", d:"AI systems collect and analyze large amounts of personal data, and they can be attacked or misused."},
+   {t:"Jobs and the workforce", d:"AI will automate some tasks, change many jobs, and create new ones. Knowing how to work with AI is becoming a job skill."},
+   {t:"Regulation", d:"Governments are writing rules for AI, such as the European Union's AI Act, which sorts AI uses by level of risk."},
+   {t:"Responsible AI", d:"Building AI that is fair, transparent, safe, and accountable, with people in charge of important decisions."},
+   {t:"Artificial general intelligence", d:"Whether and when AI could match human ability across all tasks is still debated. It does not exist today."}
+ ]}
+]};
+
+// ---------- layout ----------
+const NODE_H = 46, GAP_Y = 14, GAP_X = 90, PAD = 24, TOG = 26;
+const ctx = document.createElement('canvas').getContext('2d');
+const probe=document.createElement('div');
+probe.style.cssText="position:absolute;visibility:hidden;white-space:nowrap;font-size:17px;padding:0 16px;box-sizing:border-box;";
+document.body.appendChild(probe);
+function textW(s, depth){ probe.style.fontWeight = depth===0 ? '500' : '400'; probe.textContent=s; return Math.ceil(probe.getBoundingClientRect().width)+2; }
+function init(n, depth, parent){ n.depth=depth; n.parent=parent; n.open = depth===0; n.w=textW(n.t,depth); (n.c||[]).forEach(k=>init(k,depth+1,n)); }
+init(DATA,0,null);
+
+const stage=document.getElementById('stage'), nodesEl=document.getElementById('nodes'), svg=document.getElementById('links');
+const colX=[];
+
+function visibleKids(n){ return n.open ? (n.c||[]) : []; }
+function layout(){
+  // column widths
+  const maxW=[]; (function walk(n){ maxW[n.depth]=Math.max(maxW[n.depth]||0,n.w); visibleKids(n).forEach(walk); })(DATA);
+  colX.length=0; let x=PAD; for(let d=0; d<maxW.length; d++){ colX[d]=x; x+=maxW[d]+TOG+GAP_X; }
+  let y=PAD;
+  (function place(n){
+    const kids=visibleKids(n);
+    if(!kids.length){ n.y=y; y+=NODE_H+GAP_Y; }
+    else { kids.forEach(place); n.y=(kids[0].y+kids[kids.length-1].y)/2; }
+    n.x=colX[n.depth];
+  })(DATA);
+  return {W:x, H:y+PAD};
+}
+
+function render(){
+  const {W,H}=layout();
+  stage.style.width=Math.max(W,600)+'px'; stage.style.height=H+'px';
+  svg.setAttribute('width',W); svg.setAttribute('height',H);
+  nodesEl.innerHTML=''; svg.innerHTML='';
+  (function draw(n){
+    const el=document.createElement('div');
+    const isRoot=n.depth===0, hasKids=!!(n.c&&n.c.length);
+    el.textContent=n.t;
+    el.tabIndex=0; el.setAttribute('role','button');
+    el.setAttribute('aria-label', n.t + (hasKids ? (n.open?', open':', closed') : ''));
+    el.style.cssText=`position:absolute;left:${n.x}px;top:${n.y}px;height:${NODE_H}px;width:${n.w}px;box-sizing:border-box;padding:0 16px;display:flex;align-items:center;border-radius:6px;font-size:17px;line-height:1.2;cursor:pointer;white-space:nowrap;`+
+      (isRoot?'background:#c5c9fb;font-weight:500;': n.depth===1?'background:#c9d6ee;':'background:#dbe8f6;');
+    el.onclick=()=>select(n, hasKids);
+    el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); select(n,hasKids);} };
+    nodesEl.appendChild(el);
+    n.el=el;
+    const w=el.offsetWidth; n.rw=w;
+    if(hasKids){
+      const b=document.createElement('div');
+      b.textContent=n.open?'<':'>';
+      b.setAttribute('aria-hidden','true');
+      b.style.cssText=`position:absolute;left:${n.x+w+8}px;top:${n.y+NODE_H/2-12}px;width:24px;height:24px;border-radius:50%;background:#c9d6ee;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;`;
+      b.onclick=()=>{ n.open=!n.open; render(); };
+      nodesEl.appendChild(b);
+    }
+    visibleKids(n).forEach(k=>{
+      const x1=n.x+w+(hasKids?36:0), y1=n.y+NODE_H/2, x2=k.x, y2=k.y+NODE_H/2, mx=(x1+x2)/2;
+      const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+      p.setAttribute('d',`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+      p.setAttribute('fill','none'); p.setAttribute('stroke','#7b83eb'); p.setAttribute('stroke-width','1.6');
+      svg.appendChild(p);
+      draw(k);
+    });
+  })(DATA);
+}
+function select(n, hasKids){
+  document.getElementById('dTitle').textContent=n.t;
+  document.getElementById('dText').textContent=n.d||'';
+  if(hasKids && n.depth>0){ n.open=!n.open; render(); }
+  else if(n.depth===0){ render(); }
+}
+function setAll(open){ (function w(n){ if(n.c){ n.open = n.depth===0 ? true : open; n.c.forEach(w);} })(DATA); render(); }
+document.getElementById('expandAll').onclick=()=>setAll(true);
+document.getElementById('collapseAll').onclick=()=>setAll(false);
+render();
+</script>
+</body>
+</html>
